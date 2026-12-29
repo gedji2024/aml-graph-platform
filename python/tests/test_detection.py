@@ -53,26 +53,44 @@ def test_alert_quality_counts():
     )
 
 
-def test_more_rules_always_outrank_a_larger_amount():
-    base = dict.fromkeys(
-        [
-            "src_day_out_deg",
-            "dst_day_in_deg",
-            "src_day_in_amt",
-            "src_day_out_amt",
-            "closed_triangles",
-            "reverse_prior",
-        ],
-        0,
-    )
-    data = pd.DataFrame([{**base, "amount_rel": 1e9}, {**base, "amount_rel": 1e9, "closed_triangles": 1}])
-    cuts = {
-        "R1_large_amount": 10,
-        "R2_fan_out": 5,
-        "R3_fan_in": 5,
-        "R4_pass_through": 5,
-        "R5_circular_flow": 1,
-    }
-    s = rules.score(data, cuts)
-    assert s[1] > s[0]
-    assert rules.fired(data, cuts).sum(axis=1).tolist() == [1, 2]
+def _rows(*changes):
+    columns = [
+        "src_day_out_deg",
+        "dst_day_in_deg",
+        "src_day_in_amt",
+        "src_day_out_amt",
+        "closed_triangles",
+        "reverse_prior",
+        "src_hist_out_deg",
+        "src_hist_in_deg",
+        "dst_hist_in_deg",
+        "self_transfer",
+    ]
+    return pd.DataFrame([{**dict.fromkeys(columns, 0), "amount_rel": 1.0, **c} for c in changes])
+
+
+CUTS = {"R1_large_amount": 10, "R2_fan_out": 5, "R3_fan_in": 5, "R4_pass_through": 5, "R5_circular_flow": 1}
+
+
+def test_rule_weights_decide_and_the_amount_only_breaks_ties():
+    data = _rows({"amount_rel": 1e9}, {"closed_triangles": 1}, {"closed_triangles": 1, "amount_rel": 2.0})
+    s = rules.score(data, CUTS, {**dict.fromkeys(CUTS, 0.001), "R5_circular_flow": 0.05})
+    assert s[2] > s[1] > s[0]
+
+
+def test_training_precision_is_the_labelled_share_of_hits():
+    data = _rows({"closed_triangles": 1}, {"closed_triangles": 1}, {}).assign(is_laundering=[1, 0, 1])
+    weights = rules.training_precision(data, CUTS)
+    assert weights["R5_circular_flow"] == 0.5
+    assert weights["R2_fan_out"] == 0.0
+
+
+def test_hubs_are_exempt_from_behaviour_rules():
+    data = _rows({"src_day_out_deg": 9}, {"src_day_out_deg": 900, "src_hist_out_deg": 900})
+    assert rules.fired(data, CUTS)["R2_fan_out"].tolist() == [1, 0]
+
+
+def test_every_combination_of_quantiles_is_tried_once():
+    table = {r: {0.9: 1.0, 0.99: 2.0} for r in rules.TUNED}
+    seen = [tuple(c.values()) for c, _ in rules.combinations(table)]
+    assert len(seen) == len(set(seen)) == 2 ** len(rules.TUNED)

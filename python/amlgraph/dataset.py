@@ -6,7 +6,7 @@ import pyarrow.parquet as pq
 from .config import DATA, EXPERIMENT
 
 
-def load(split: str) -> pd.DataFrame:
+def load(split: str, skip: tuple[str, ...] = ()) -> pd.DataFrame:
     first, last = EXPERIMENT["split"][split]
     days = [d.strftime("%Y-%m-%d") for d in pd.date_range(first, last)]
     parts = []
@@ -15,7 +15,8 @@ def load(split: str) -> pd.DataFrame:
         if not files:
             raise FileNotFoundError(f"no feature files for {d}")
         for f in files:
-            frame = pq.ParquetFile(f).read().to_pandas()
+            source = pq.ParquetFile(f)
+            frame = source.read(columns=[c for c in source.schema_arrow.names if c not in skip]).to_pandas()
             frame["tx_date"] = d
             parts.append(frame)
     return pd.concat(parts, ignore_index=True).sort_values("tx_id", ignore_index=True)

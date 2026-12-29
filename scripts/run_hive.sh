@@ -1,13 +1,22 @@
 #!/usr/bin/env bash
 source "$(dirname "$0")/env.sh"
 "$REPO/scripts/svc.sh" start hiveserver2
-bee() { JAVA_HOME=$JAVA21 HADOOP_HOME=$AML/hadoop "$AML/hive/bin/beeline" -u jdbc:hive2://127.0.0.1:10000/ -n aml --silent=false "$@"; }
+# Beeline 4 refuses to start without a terminal, so `script` gives it a pseudo-terminal.
+# Its input is a pipe that never ends: an end-of-file would close Beeline before it ran the file.
+pipe=$(mktemp -u); mkfifo "$pipe"; exec 3<>"$pipe"; rm "$pipe"
+bee() {
+  local command
+  command=$(printf '%q ' "$AML/hive/bin/beeline" -u jdbc:hive2://127.0.0.1:10000/ -n aml "$@")
+  JAVA_HOME=$JAVA21 HADOOP_HOME=$AML/hadoop TERM=dumb COLUMNS=200 script -qec "$command" /dev/null <&3 | tr -d '\r'
+}
+# Its line editor also mangles multi-line files, so each file is passed inline, comments removed.
+statements() { sed "/^--/d" "$1" | tr "\n" " "; }
 mkdir -p "$REPO/evidence/hive"
-bee -f "$REPO/hive/01_tables.sql" > "$REPO/evidence/hive/01_tables.log" 2>&1
-bee -f "$REPO/hive/02_reports.sql" > "$REPO/evidence/hive/02_reports.log" 2>&1
+bee -e "$(statements "$REPO/hive/01_tables.sql")" > "$REPO/evidence/hive/01_tables.log" 2>&1
+bee -e "$(statements "$REPO/hive/02_reports.sql")" > "$REPO/evidence/hive/02_reports.log" 2>&1
 bee --outputformat=csv2 --showHeader=true --silent=true -e "SELECT account, tx_date, fan_out FROM aml.sender_day" \
-  > "$REPO/data/hive_fanout.csv" 2>/dev/null
+  | grep -E '^(account,|[^ ]+,20[0-9-]+,[0-9]+$)' > "$REPO/data/hive_fanout.csv"
 bee --outputformat=csv2 --showHeader=false --silent=true -e "SELECT COUNT(*) FROM aml.transactions" \
-  2>/dev/null | tail -1 > "$REPO/data/hive_count.txt"
+  | grep -E '^[0-9]+$' > "$REPO/data/hive_count.txt"
 "$REPO/scripts/svc.sh" stop hiveserver2
 wc -l "$REPO/data/hive_fanout.csv"; cat "$REPO/data/hive_count.txt"

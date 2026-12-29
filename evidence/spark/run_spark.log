@@ -34,3 +34,41 @@ Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
 Setting Spark log level to "WARN".
 26/12/29 13:56:03 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
 26/12/29 13:56:09 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+REPORT features {"rows": 5078345, "columns": 42, "closing_a_triangle": 637, "with_reverse_edge": 4842}
+316.3 K  316.3 K  /aml/raw/HI-Small_Patterns.txt
+453.6 M  453.6 M  /aml/raw/HI-Small_Trans.csv
+107.0 K  107.0 K  /aml/bronze/patterns
+1.5 K    1.5 K    /aml/bronze/rejected
+202.2 M  202.2 M  /aml/bronze/transactions
+28.0 M   28.0 M   /aml/gold/daily_degree
+388.5 M  388.5 M  /aml/gold/features
+Connecting to namenode via http://127.0.0.1:9870/fsck?ugi=aml&path=%2Faml
+ Mis-replicated blocks:		0 (0.0 %)
+ Default replication factor:	1
+ Average block replication:	1.0
+ Missing blocks:		0
+ Corrupt blocks:		0
+ Missing replicas:		0 (0.0 %)
+ Blocks queued for replication:	0
+
+Erasure Coded Block Groups:
+ Total size:	0 B
+ Total files:	0
+ Total block groups (validated):	0
+ Minimally erasure-coded block groups:	0
+ Over-erasure-coded block groups:	0
+ Under-erasure-coded block groups:	0
+ Unsatisfactory placement block groups:	0
+ Average block group size:	0.0
+ Missing block groups:		0
+ Corrupt block groups:		0
+ Missing internal blocks:	0
+ Blocks queued for replication:	0
+FSCK ended at Tue Dec 29 13:58:07 UTC 2026 in 22 milliseconds
+
+
+The filesystem under path '/aml' is HEALTHY
+
+real	2m55.512s
+user	8m42.713s
+sys	0m28.245s

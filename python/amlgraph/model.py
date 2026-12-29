@@ -68,7 +68,8 @@ def train(x: pd.DataFrame, y: np.ndarray, x_val: pd.DataFrame, y_val: np.ndarray
     model.fit(
         x,
         y,
-        eval_set=[(x_val, y_val)],
+        eval_X=x_val,
+        eval_y=y_val,
         eval_metric="average_precision",
         callbacks=[lgb.early_stopping(100, verbose=False)],
     )

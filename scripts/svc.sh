@@ -7,7 +7,7 @@ sudo systemctl "$action" "aml-$name"
 [ "$action" = start ] || exit 0
 for _ in $(seq 120); do
   (exec 3<>"/dev/tcp/127.0.0.1/${port[$name]}") 2>/dev/null && { echo "$name is up on port ${port[$name]}"; exit 0; }
-  systemctl is-failed --quiet "aml-$name" && break
+  sudo systemctl is-failed --quiet "aml-$name" && break
   sleep 1
 done
 echo "$name did not start" >&2; sudo journalctl -u "aml-$name" -n 30 --no-pager >&2; exit 1

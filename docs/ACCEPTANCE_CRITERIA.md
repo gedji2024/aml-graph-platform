@@ -29,3 +29,12 @@ What was known at that point: row and label counts per day, and nothing else abo
 | C7 | Deployment is idempotent | second Ansible run reports changed=0, failed=0 |
 
 A failed criterion stays in the results as failed.
+
+## Change made after validation, before the test days were scored
+
+The first rules baseline used one quantile for all rules and no hub exemption. A few accounts with
+thousands of counterparties set the fan-out cut-off at 11,056, so the rules found 2 of 1,036 laundering
+transfers on validation. Beating that would have proved nothing. The baseline was made stronger:
+hub accounts are exempt from the behaviour rules, each rule gets its own cut-off, chosen among
+625 combinations on validation, and each rule counts in proportion to its precision on the training
+days. The criteria above did not change.

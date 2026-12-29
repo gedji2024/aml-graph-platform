@@ -1,46 +1,26 @@
-"""Step 1: choose everything on train and validation, then freeze it. Never reads the test days."""
+"""Step 1: choose the models on train and validation, then freeze it. Never reads the test days."""
 
 import json
 
 import joblib
 
-from . import dataset, model, rules
+from . import dataset, model
 from .config import DATA, EXPERIMENT, RESULTS, save_json
 from .evaluation import alert_quality, average_precision, budget_threshold
 
 
 def main() -> None:
     seed, per_day = EXPERIMENT["seed"], EXPERIMENT["alert_budget_per_day"]
-    train, val = dataset.load("train"), dataset.load("validation")
+    train, val = (dataset.load(s, skip=("ts", "src", "dst")) for s in ("train", "validation"))
     y, y_val = train["is_laundering"].to_numpy(), val["is_laundering"].to_numpy()
     days = dataset.n_days("validation")
     log: dict = {
         "rows": {"train": len(train), "validation": len(val)},
         "positives": {"train": int(y.sum()), "validation": int(y_val.sum())},
-        "rules": [],
         "models": [],
     }
 
-    best_rules = None
-    for q in EXPERIMENT["rule_quantiles"]:
-        cuts = rules.fit_cutoffs(train, q)
-        s = rules.score(val, cuts)
-        ap = average_precision(y_val, s)
-        log["rules"].append({"quantile": q, "validation_ap": ap})
-        if best_rules is None or ap > best_rules["ap"]:
-            best_rules = {"ap": ap, "quantile": q, "cutoffs": cuts, "score": s}
-
-    frozen = {
-        "rules": {
-            "quantile": best_rules["quantile"],
-            "cutoffs": best_rules["cutoffs"],
-            "validation_ap": best_rules["ap"],
-            "validation_alerts": alert_quality(
-                y_val, best_rules["score"], budget_threshold(best_rules["score"], per_day, days), days
-            ),
-        }
-    }
-
+    frozen: dict = {}
     categories = {c: sorted(train[c].unique()) for c in model.CATEGORICAL}
     x, x_val = model.encode(train, categories), model.encode(val, categories)
     for name, columns in model.FEATURE_SETS.items():

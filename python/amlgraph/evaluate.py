@@ -13,7 +13,7 @@ from .evaluation import alert_quality, average_precision, bootstrap_ap, interval
 
 
 def score_all(data: pd.DataFrame, frozen: dict) -> dict[str, np.ndarray]:
-    scores = {"rules": rules.score(data, frozen["rules"]["cutoffs"])}
+    scores = {"rules": rules.score(data, frozen["rules"]["cutoffs"], frozen["rules"]["weights"])}
     for name, columns in model.FEATURE_SETS.items():
         saved = joblib.load(DATA / f"{name}.joblib")
         scores[name] = saved["model"].predict_proba(model.encode(data, saved["categories"])[columns])[:, 1]

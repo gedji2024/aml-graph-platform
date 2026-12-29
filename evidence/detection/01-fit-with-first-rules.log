@@ -1,0 +1,29 @@
+/home/user/workspace/aml-graph-platform/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+{"system": "model_tabular", "num_leaves": 15, "min_child_samples": 50, "learning_rate": 0.05, "trees": 171, "validation_ap": 0.0748211612584178}
+/home/user/workspace/aml-graph-platform/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+{"system": "model_tabular", "num_leaves": 15, "min_child_samples": 300, "learning_rate": 0.05, "trees": 100, "validation_ap": 0.07394878154092618}
+/home/user/workspace/aml-graph-platform/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+{"system": "model_tabular", "num_leaves": 63, "min_child_samples": 50, "learning_rate": 0.05, "trees": 79, "validation_ap": 0.07566797966368244}
+/home/user/workspace/aml-graph-platform/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+{"system": "model_tabular", "num_leaves": 63, "min_child_samples": 300, "learning_rate": 0.05, "trees": 31, "validation_ap": 0.07628232957222801}
+/home/user/workspace/aml-graph-platform/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+{"system": "model_graph", "num_leaves": 15, "min_child_samples": 50, "learning_rate": 0.05, "trees": 490, "validation_ap": 0.595484648709081}
+/home/user/workspace/aml-graph-platform/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+{"system": "model_graph", "num_leaves": 15, "min_child_samples": 300, "learning_rate": 0.05, "trees": 847, "validation_ap": 0.5955620364800324}
+/home/user/workspace/aml-graph-platform/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+{"system": "model_graph", "num_leaves": 63, "min_child_samples": 50, "learning_rate": 0.05, "trees": 255, "validation_ap": 0.5956662022807409}
+/home/user/workspace/aml-graph-platform/.venv/lib/python3.12/site-packages/lightgbm/sklearn.py:1106: LGBMDeprecationWarning: The argument 'eval_set' is deprecated, use 'eval_X' and 'eval_y' instead.
+  eval_set = _validate_eval_set_Xy(eval_set=eval_set, eval_X=eval_X, eval_y=eval_y)
+{"system": "model_graph", "num_leaves": 63, "min_child_samples": 300, "learning_rate": 0.05, "trees": 294, "validation_ap": 0.5939110903623174}
+frozen settings written to /home/user/workspace/aml-graph-platform/results/frozen.json
+
+real	7m31.613s
+user	27m25.708s
+sys	0m8.170s
