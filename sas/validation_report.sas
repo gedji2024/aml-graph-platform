@@ -8,8 +8,9 @@
     2. Upload the CSV to your home folder and set PATH below.
     3. Run, then compare with results/test_metrics.json.
 
-  Negatives were sampled 1 in 20 and carry weight 20, so every rate below is
-  weighted. Results will be close to, not identical to, the Python figures.
+  Every positive and every row scored above 0.01 is present with weight 1. The
+  other negatives were sampled 1 in 20 and carry weight 20. Figures at the alert
+  budget should match Python closely; the ROC and the PSI are weighted estimates.
 *****************************************************************************/
 %let path = ~/sas_validation_input.csv;
 %let budget = 200;   /* alerts per day */

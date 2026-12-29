@@ -7,8 +7,8 @@ import org.apache.spark.sql.{Column, DataFrame}
 /** Transaction features. Everything about the past stops one second before the scored transaction. */
 object Features {
 
-  /** Two-step paths through accounts busier than this are skipped when looking for triangles. */
-  val HubDegree = 50
+  /** Triangles go through at most this many counterparties of an account, the earliest ones it dealt with. */
+  val MaxDegree = 50
 
   def currencyMedians(tx: DataFrame, trainEnd: String): DataFrame =
     tx.filter(col("tx_date") <= lit(trainEnd))
@@ -110,15 +110,22 @@ object Features {
   /** For a transfer A to B, the number of C with B to C and C to A already seen: the transfer closes a
     * triangle.
     */
-  def closedTriangles(tx: DataFrame, hubDegree: Int = HubDegree): DataFrame = {
+  def closedTriangles(tx: DataFrame, maxDegree: Int = MaxDegree): DataFrame = {
     val edges = tx
       .filter(col("src") =!= col("dst"))
       .groupBy("src", "dst")
       .agg(min("epoch").as("first_seen"))
-    val quietOut = edges.groupBy("src").count().filter(col("count") <= hubDegree).select("src")
-    val quietIn = edges.groupBy("dst").count().filter(col("count") <= hubDegree).select("dst")
-    val first = edges.join(quietIn, Seq("dst"), "left_semi")
-    val second = edges.join(quietOut, Seq("src"), "left_semi")
+    // Limiting by rank of arrival keeps the join small without looking ahead. Dropping accounts by their
+    // final degree would let later transfers change earlier features.
+    def earliest(side: String, other: String) = {
+      val arrival = Window.partitionBy(side).orderBy("first_seen", other)
+      edges
+        .withColumn("arrival", row_number().over(arrival))
+        .filter(col("arrival") <= maxDegree)
+        .drop("arrival")
+    }
+    val first = earliest("dst", "src")
+    val second = earliest("src", "dst")
     val paths = first
       .as("e1")
       .join(second.as("e2"), col("e1.dst") === col("e2.src"))

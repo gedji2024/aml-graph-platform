@@ -38,3 +38,13 @@ transfers on validation. Beating that would have proved nothing. The baseline wa
 hub accounts are exempt from the behaviour rules, each rule gets its own cut-off, chosen among
 625 combinations on validation, and each rule counts in proportion to its precision on the training
 days. The criteria above did not change.
+
+## Correction made after the test days were first scored
+
+A code review after the first scoring found a look-ahead in one feature. `closed_triangles` skipped
+accounts by their number of counterparties over the whole period, so later transfers could change an
+earlier value. That broke the rule "strictly earlier transactions only". A test that fails on the old
+code was added (`evidence/spark/leak-test-fails-on-old-code.log`), the feature was rewritten, and the
+whole chain was run again with the same split, grid, budget, seed and criteria. Nothing was tuned in
+response to test results. The test days were therefore scored twice. Both sets of results are kept:
+the invalid first run in `results/first_run/`, the valid one in `results/`.

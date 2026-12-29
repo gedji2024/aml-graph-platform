@@ -1,0 +1,27 @@
+{
+  "documents": 679,
+  "embedded_alerts": 854,
+  "counterparties_shared_by_most_cases": [
+    {
+      "cases": 9
+    },
+    {
+      "cases": 6
+    },
+    {
+      "cases": 6
+    },
+    {
+      "cases": 6
+    },
+    {
+      "cases": 5
+    }
+  ],
+  "invalid_document_error_code": 121,
+  "counterparty_query": {
+    "docs_examined": 1,
+    "docs_returned": 1,
+    "uses_index": true
+  }
+}

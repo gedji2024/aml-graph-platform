@@ -1,0 +1,112 @@
+{
+  "rules": {
+    "quantiles": {
+      "R1_large_amount": 0.99,
+      "R2_fan_out": 0.9,
+      "R3_fan_in": 0.999,
+      "R4_pass_through": 0.999
+    },
+    "cutoffs": {
+      "R1_large_amount": 3431.1796386676942,
+      "R2_fan_out": 3.0,
+      "R3_fan_in": 34.0,
+      "R4_pass_through": 20917.11944730089,
+      "R5_circular_flow": 1.0
+    },
+    "weights": {
+      "R1_large_amount": 0.0018170356361478844,
+      "R2_fan_out": 0.00039537513520600476,
+      "R3_fan_in": 0.0015262515262515263,
+      "R4_pass_through": 0.003355704697986577,
+      "R5_circular_flow": 0.07671528903295516
+    },
+    "validation_ap": 0.015419150546959748,
+    "validation_alerts": {
+      "threshold": 0.07671609875086466,
+      "alerts": 400,
+      "alerts_per_day": 200.0,
+      "true_alerts": 48,
+      "precision": 0.12,
+      "recall": 0.04633204633204633
+    },
+    "validation_by_rule": {
+      "R1_large_amount": {
+        "fired": 6800,
+        "true": 19
+      },
+      "R2_fan_out": {
+        "fired": 146887,
+        "true": 119
+      },
+      "R3_fan_in": {
+        "fired": 1118,
+        "true": 1
+      },
+      "R4_pass_through": {
+        "fired": 503,
+        "true": 4
+      },
+      "R5_circular_flow": {
+        "fired": 1337,
+        "true": 85
+      }
+    }
+  },
+  "model_tabular": {
+    "params": {
+      "num_leaves": 63,
+      "min_child_samples": 300,
+      "learning_rate": 0.05
+    },
+    "trees": 31,
+    "validation_ap": 0.07628232957222801,
+    "validation_alerts": {
+      "threshold": 0.060724760607814024,
+      "alerts": 392,
+      "alerts_per_day": 196.0,
+      "true_alerts": 71,
+      "precision": 0.18112244897959184,
+      "recall": 0.06853281853281853
+    },
+    "gain_share": {
+      "payment_format": 0.5642,
+      "amount_rel": 0.3147,
+      "cross_currency": 0.0551,
+      "hour": 0.0303,
+      "self_transfer": 0.0158,
+      "payment_currency": 0.013,
+      "same_bank": 0.0069
+    }
+  },
+  "model_graph": {
+    "params": {
+      "num_leaves": 63,
+      "min_child_samples": 50,
+      "learning_rate": 0.05
+    },
+    "trees": 255,
+    "validation_ap": 0.5956662022807409,
+    "validation_alerts": {
+      "threshold": 0.6763853733915088,
+      "alerts": 400,
+      "alerts_per_day": 200.0,
+      "true_alerts": 383,
+      "precision": 0.9575,
+      "recall": 0.3696911196911197
+    },
+    "gain_share": {
+      "payment_format": 0.2157,
+      "pair_prior": 0.1255,
+      "amount_rel": 0.1078,
+      "src_hist_in_cnt": 0.0842,
+      "dst_secs_since_in": 0.0747,
+      "src_hist_out_deg": 0.0502,
+      "src_secs_since_in": 0.0422,
+      "src_secs_since_out": 0.0415,
+      "dst_secs_since_out": 0.0319,
+      "dst_hist_in_deg": 0.028,
+      "reverse_prior": 0.0225,
+      "dst_hist_in_cnt": 0.0224
+    }
+  }
+}

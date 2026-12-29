@@ -1,0 +1,19 @@
+{
+  "rows": {
+    "cases": 679,
+    "alerts": 854,
+    "case_events": 2,
+    "scored_transactions": 862792
+  },
+  "cases_by_priority": {
+    "1": 27,
+    "2": 241,
+    "3": 411
+  },
+  "rejected_with_sqlstate": {
+    "duplicate_alert": "23505",
+    "alert_without_case": "23503",
+    "closing_without_disposition": "23514",
+    "reopening_closed_case": "23514"
+  }
+}

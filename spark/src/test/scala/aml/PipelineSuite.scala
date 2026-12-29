@@ -91,6 +91,19 @@ class PipelineSuite extends munit.FunSuite {
     short.keys.foreach(k => assertEquals(longer(k), short(k)))
   }
 
+  test("becoming busy later does not erase an earlier triangle") {
+    val rows = Seq("01 00:00,A,B,1", "01 00:01,B,C,1", "01 00:02,C,A,1")
+    val later = Seq("02 00:00,B,D,1", "02 00:01,B,E,1", "02 00:02,F,B,1", "02 00:03,G,B,1")
+    def closed(r: Seq[String]) =
+      Features
+        .closedTriangles(tx(r: _*), 2)
+        .collect()
+        .map(x => long(x, "tx_id") -> long(x, "closed_triangles"))
+        .toMap
+    assertEquals(closed(rows), Map(2L -> 1L))
+    assertEquals(closed(rows ++ later), Map(2L -> 1L))
+  }
+
   test("summed first-contact flags equal a distinct count") {
     val t = tx("01 00:00,A,B,1", "01 00:01,A,B,1", "01 00:02,A,C,1", "01 00:03,D,B,1", "02 00:00,A,B,1")
     val got = Features.dailyDegree(t).select("account", "tx_date", "fan_out").filter(col("fan_out") > 0)

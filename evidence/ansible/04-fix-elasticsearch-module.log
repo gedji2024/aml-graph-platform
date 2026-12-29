@@ -1,0 +1,145 @@
+
+PLAY [Deploy the AML graph platform on one machine] ****************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [Install OS packages] *****************************************************
+ok: [localhost]
+
+TASK [Create the service user] *************************************************
+ok: [localhost]
+
+TASK [Create directories] ******************************************************
+ok: [localhost] => (item=/opt/aml)
+ok: [localhost] => (item=/opt/aml/cache)
+ok: [localhost] => (item=/opt/aml/conf)
+ok: [localhost] => (item=/var/lib/aml)
+ok: [localhost] => (item=/var/lib/aml/log)
+ok: [localhost] => (item=/var/lib/aml/tmp)
+ok: [localhost] => (item=/var/lib/aml/hdfs)
+ok: [localhost] => (item=/var/lib/aml/hive)
+ok: [localhost] => (item=/var/lib/aml/mongodb)
+ok: [localhost] => (item=/var/lib/aml/cassandra)
+ok: [localhost] => (item=/var/lib/aml/elasticsearch)
+ok: [localhost] => (item=/var/lib/aml/neo4j)
+ok: [localhost] => (item=/var/lib/aml/neo4j/import)
+ok: [localhost] => (item=/var/lib/aml/jenkins)
+
+TASK [Create the secrets directory (outside the repository)] *******************
+ok: [localhost]
+
+TASK [Generate local passwords once] *******************************************
+ok: [localhost]
+
+TASK [Download archives and verify digests] ************************************
+ok: [localhost] => (item=hadoop)
+ok: [localhost] => (item=spark)
+ok: [localhost] => (item=hive)
+ok: [localhost] => (item=tez)
+ok: [localhost] => (item=cassandra)
+ok: [localhost] => (item=elasticsearch)
+ok: [localhost] => (item=mongodb)
+ok: [localhost] => (item=neo4j)
+ok: [localhost] => (item=sbt)
+
+TASK [Unpack archives] *********************************************************
+skipping: [localhost] => (item=hadoop) 
+skipping: [localhost] => (item=spark) 
+skipping: [localhost] => (item=hive) 
+skipping: [localhost] => (item=tez) 
+skipping: [localhost] => (item=cassandra) 
+changed: [localhost] => (item=elasticsearch)
+skipping: [localhost] => (item=mongodb) 
+skipping: [localhost] => (item=neo4j) 
+skipping: [localhost] => (item=sbt) 
+
+TASK [Point stable names at the pinned versions] *******************************
+ok: [localhost] => (item=hadoop)
+ok: [localhost] => (item=spark)
+ok: [localhost] => (item=hive)
+ok: [localhost] => (item=tez)
+ok: [localhost] => (item=cassandra)
+ok: [localhost] => (item=elasticsearch)
+ok: [localhost] => (item=mongodb)
+ok: [localhost] => (item=neo4j)
+
+TASK [Download single files and verify digests] ********************************
+ok: [localhost] => (item=jenkins.war)
+ok: [localhost] => (item=jenkins-plugin-manager.jar)
+ok: [localhost] => (item=postgresql-jdbc.jar)
+
+TASK [Give Hive the PostgreSQL driver for its metastore] ***********************
+ok: [localhost]
+
+TASK [Create configuration directories] ****************************************
+ok: [localhost] => (item=hadoop)
+ok: [localhost] => (item=hive)
+ok: [localhost] => (item=tez)
+ok: [localhost] => (item=neo4j)
+ok: [localhost] => (item=jenkins)
+
+TASK [Copy vendor default configuration once] **********************************
+ok: [localhost] => (item={'from': 'hadoop/etc/hadoop', 'to': 'hadoop'})
+ok: [localhost] => (item={'from': 'cassandra/conf', 'to': 'cassandra'})
+ok: [localhost] => (item={'from': 'elasticsearch/config', 'to': 'elasticsearch'})
+ok: [localhost] => (item={'from': 'neo4j/conf', 'to': 'neo4j'})
+
+TASK [Write service configuration] *********************************************
+ok: [localhost] => (item={'src': 'core-site.xml.j2', 'dest': 'hadoop/core-site.xml'})
+ok: [localhost] => (item={'src': 'hdfs-site.xml.j2', 'dest': 'hadoop/hdfs-site.xml'})
+ok: [localhost] => (item={'src': 'hive-site.xml.j2', 'dest': 'hive/hive-site.xml', 'mode': '0600'})
+ok: [localhost] => (item={'src': 'tez-site.xml.j2', 'dest': 'tez/tez-site.xml'})
+ok: [localhost] => (item={'src': 'elasticsearch.yml.j2', 'dest': 'elasticsearch/elasticsearch.yml'})
+ok: [localhost] => (item={'src': 'neo4j.conf.j2', 'dest': 'neo4j/neo4j.conf'})
+ok: [localhost] => (item={'src': 'casc.yaml.j2', 'dest': 'jenkins/casc.yaml', 'mode': '0600'})
+ok: [localhost] => (item={'src': 'jenkins-plugins.txt.j2', 'dest': 'jenkins/plugins.txt'})
+
+TASK [Set Cassandra directories] ***********************************************
+ok: [localhost]
+
+TASK [Start PostgreSQL] ********************************************************
+ok: [localhost]
+
+TASK [Create application roles] ************************************************
+ok: [localhost] => (item=(censored due to no_log))
+ok: [localhost] => (item=(censored due to no_log))
+
+TASK [Create databases] ********************************************************
+ok: [localhost] => (item={'db': 'aml', 'owner': 'aml_app'})
+ok: [localhost] => (item={'db': 'metastore', 'owner': 'hive'})
+
+TASK [Format the HDFS namenode] ************************************************
+ok: [localhost]
+
+TASK [Create the Hive metastore schema] ****************************************
+ok: [localhost]
+
+TASK [Set the initial Neo4j password] ******************************************
+ok: [localhost]
+
+TASK [Install pinned Jenkins plugins] ******************************************
+ok: [localhost]
+
+TASK [Install systemd units] ***************************************************
+ok: [localhost] => (item=aml-namenode)
+ok: [localhost] => (item=aml-datanode)
+ok: [localhost] => (item=aml-hiveserver2)
+ok: [localhost] => (item=aml-cassandra)
+ok: [localhost] => (item=aml-elasticsearch)
+ok: [localhost] => (item=aml-mongodb)
+ok: [localhost] => (item=aml-neo4j)
+ok: [localhost] => (item=aml-jenkins)
+
+TASK [Apply unit changes now] **************************************************
+
+TASK [Start the always-on services] ********************************************
+ok: [localhost] => (item=aml-namenode)
+ok: [localhost] => (item=aml-datanode)
+
+TASK [Wait for the HDFS namenode] **********************************************
+ok: [localhost]
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=25   changed=1    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+

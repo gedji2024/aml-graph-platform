@@ -1,0 +1,7 @@
+[info] aml.PipelineSuite: finished 31.692s
+[info] Test run aml.PipelineSuite finished: 1 failed, 0 ignored, 9 total 31.702s
+[error] Failed: Total 9, Failed 1, Errors 0, Passed 8
+[error] Failed tests:
+[error] 	aml.PipelineSuite
+[error] (Test / testOnly) sbt.TestsFailedException: Tests unsuccessful
+[error] Total time: 37 s, completed Dec 29, 2026, 2:20:18 PM
