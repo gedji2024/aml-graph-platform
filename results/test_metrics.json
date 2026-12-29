@@ -1,0 +1,151 @@
+{
+  "rows": 862792,
+  "positives": 956,
+  "prevalence": 0.0011080306725143488,
+  "systems": {
+    "rules": {
+      "pr_auc": 0.011896049894025684,
+      "pr_auc_ci95": [
+        0.006146808455165516,
+        0.02198899848073324
+      ],
+      "at_frozen_threshold": {
+        "threshold": 0.07671609875086466,
+        "alerts": 490,
+        "alerts_per_day": 245.0,
+        "true_alerts": 56,
+        "precision": 0.11428571428571428,
+        "recall": 0.058577405857740586
+      },
+      "alerts_by_day": {
+        "2022-09-09": 232,
+        "2022-09-10": 258
+      }
+    },
+    "model_tabular": {
+      "pr_auc": 0.07565852833408637,
+      "pr_auc_ci95": [
+        0.058294077930285106,
+        0.09602483628627992
+      ],
+      "at_frozen_threshold": {
+        "threshold": 0.060724760607814024,
+        "alerts": 344,
+        "alerts_per_day": 172.0,
+        "true_alerts": 77,
+        "precision": 0.2238372093023256,
+        "recall": 0.08054393305439331
+      },
+      "alerts_by_day": {
+        "2022-09-09": 243,
+        "2022-09-10": 101
+      }
+    },
+    "model_graph": {
+      "pr_auc": 0.5374471272990535,
+      "pr_auc_ci95": [
+        0.46660576800016584,
+        0.6030013424590399
+      ],
+      "at_frozen_threshold": {
+        "threshold": 0.6763853733915088,
+        "alerts": 364,
+        "alerts_per_day": 182.0,
+        "true_alerts": 334,
+        "precision": 0.9175824175824175,
+        "recall": 0.3493723849372385
+      },
+      "alerts_by_day": {
+        "2022-09-09": 190,
+        "2022-09-10": 174
+      }
+    }
+  },
+  "paired_differences": {
+    "model_graph - rules": {
+      "pr_auc_difference": 0.5255510774050278,
+      "ci95": [
+        0.456525790143341,
+        0.5884319290755864
+      ]
+    },
+    "model_graph - model_tabular": {
+      "pr_auc_difference": 0.46178859896496716,
+      "ci95": [
+        0.40045158077095083,
+        0.5174977411447433
+      ]
+    }
+  },
+  "criteria": {
+    "C1": true,
+    "C2": true,
+    "C3": true,
+    "C4": true
+  },
+  "alerted_by_typology": [
+    {
+      "typology": "BIPARTITE",
+      "transactions": 44,
+      "rules": 6,
+      "model_tabular": 8,
+      "model_graph": 21
+    },
+    {
+      "typology": "CYCLE",
+      "transactions": 55,
+      "rules": 8,
+      "model_tabular": 9,
+      "model_graph": 27
+    },
+    {
+      "typology": "FAN-IN",
+      "transactions": 57,
+      "rules": 2,
+      "model_tabular": 7,
+      "model_graph": 36
+    },
+    {
+      "typology": "FAN-OUT",
+      "transactions": 65,
+      "rules": 7,
+      "model_tabular": 11,
+      "model_graph": 42
+    },
+    {
+      "typology": "GATHER-SCATTER",
+      "transactions": 127,
+      "rules": 8,
+      "model_tabular": 16,
+      "model_graph": 84
+    },
+    {
+      "typology": "RANDOM",
+      "transactions": 43,
+      "rules": 3,
+      "model_tabular": 6,
+      "model_graph": 14
+    },
+    {
+      "typology": "SCATTER-GATHER",
+      "transactions": 110,
+      "rules": 9,
+      "model_tabular": 13,
+      "model_graph": 75
+    },
+    {
+      "typology": "STACK",
+      "transactions": 84,
+      "rules": 4,
+      "model_tabular": 7,
+      "model_graph": 34
+    },
+    {
+      "typology": "UNLISTED",
+      "transactions": 371,
+      "rules": 9,
+      "model_tabular": 0,
+      "model_graph": 1
+    }
+  ]
+}

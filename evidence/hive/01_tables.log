@@ -1,0 +1,119 @@
+Connecting to jdbc:hive2://127.0.0.1:10000/
+Connected to: Apache Hive (version 4.2.1)
+Driver: Hive JDBC (version 4.2.1)
+Transaction isolation: TRANSACTION_REPEATABLE_READ
+INFO  : Compiling command(queryId=aml_20261229141059_ec55b523-725e-4167-acbf-35b7abe31964): CREATE DATABASE IF NOT EXISTS aml
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=aml_20261229141059_ec55b523-725e-4167-acbf-35b7abe31964); Time taken: 0.167 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=aml_20261229141059_ec55b523-725e-4167-acbf-35b7abe31964): CREATE DATABASE IF NOT EXISTS aml
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=aml_20261229141059_ec55b523-725e-4167-acbf-35b7abe31964); Time taken: 0.046 seconds
+No rows affected (0.324 seconds)
+INFO  : Compiling command(queryId=aml_20261229141100_bc170791-cbdc-4484-bbd4-2f61fbf8bac1): USE aml
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=aml_20261229141100_bc170791-cbdc-4484-bbd4-2f61fbf8bac1); Time taken: 0.014 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=aml_20261229141100_bc170791-cbdc-4484-bbd4-2f61fbf8bac1): USE aml
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=aml_20261229141100_bc170791-cbdc-4484-bbd4-2f61fbf8bac1); Time taken: 0.018 seconds
+No rows affected (0.064 seconds)
+INFO  : Compiling command(queryId=aml_20261229141100_f1e56316-a95d-426e-aeb1-b866ec345d62): DROP TABLE IF EXISTS transactions
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=aml_20261229141100_f1e56316-a95d-426e-aeb1-b866ec345d62); Time taken: 0.011 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=aml_20261229141100_f1e56316-a95d-426e-aeb1-b866ec345d62): DROP TABLE IF EXISTS transactions
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=aml_20261229141100_f1e56316-a95d-426e-aeb1-b866ec345d62); Time taken: 0.007 seconds
+No rows affected (0.027 seconds)
+INFO  : Compiling command(queryId=aml_20261229141100_229c9509-6fca-488a-b987-8819012a1152): CREATE EXTERNAL TABLE transactions (   tx_id BIGINT, ts TIMESTAMP, from_bank STRING, to_bank STRING, src STRING, dst STRING,   amount_paid DECIMAL(20,6), payment_currency STRING, amount_received DECIMAL(20,6),   receiving_currency STRING, payment_format STRING, is_laundering INT, epoch BIGINT) PARTITIONED BY (tx_date DATE) STORED AS PARQUET LOCATION '/aml/bronze/transactions'
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=aml_20261229141100_229c9509-6fca-488a-b987-8819012a1152); Time taken: 0.039 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=aml_20261229141100_229c9509-6fca-488a-b987-8819012a1152): CREATE EXTERNAL TABLE transactions (   tx_id BIGINT, ts TIMESTAMP, from_bank STRING, to_bank STRING, src STRING, dst STRING,   amount_paid DECIMAL(20,6), payment_currency STRING, amount_received DECIMAL(20,6),   receiving_currency STRING, payment_format STRING, is_laundering INT, epoch BIGINT) PARTITIONED BY (tx_date DATE) STORED AS PARQUET LOCATION '/aml/bronze/transactions'
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=aml_20261229141100_229c9509-6fca-488a-b987-8819012a1152); Time taken: 0.114 seconds
+No rows affected (0.168 seconds)
+INFO  : Compiling command(queryId=aml_20261229141100_e6ccefdb-5f72-46d6-a741-40866be32c24): MSCK REPAIR TABLE transactions
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=aml_20261229141100_e6ccefdb-5f72-46d6-a741-40866be32c24); Time taken: 0.04 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=aml_20261229141100_e6ccefdb-5f72-46d6-a741-40866be32c24): MSCK REPAIR TABLE transactions
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=aml_20261229141100_e6ccefdb-5f72-46d6-a741-40866be32c24); Time taken: 0.234 seconds
+No rows affected (0.283 seconds)
+INFO  : Compiling command(queryId=aml_20261229141100_c3c4fa9d-1478-475c-afdd-c34b5142f0c0): DROP TABLE IF EXISTS sender_day
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=aml_20261229141100_c3c4fa9d-1478-475c-afdd-c34b5142f0c0); Time taken: 0.006 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=aml_20261229141100_c3c4fa9d-1478-475c-afdd-c34b5142f0c0): DROP TABLE IF EXISTS sender_day
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=aml_20261229141100_c3c4fa9d-1478-475c-afdd-c34b5142f0c0); Time taken: 0.006 seconds
+No rows affected (0.019 seconds)
+INFO  : Compiling command(queryId=aml_20261229141100_aa54694f-478b-46ae-b432-570260226de3): CREATE EXTERNAL TABLE sender_day (   account STRING, fan_out BIGINT, transfers BIGINT, currencies BIGINT, first_ts TIMESTAMP, last_ts TIMESTAMP) PARTITIONED BY (tx_date DATE) STORED AS ORC LOCATION '/aml/hive/sender_day' TBLPROPERTIES ('external.table.purge'='true')
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=aml_20261229141100_aa54694f-478b-46ae-b432-570260226de3); Time taken: 0.011 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=aml_20261229141100_aa54694f-478b-46ae-b432-570260226de3): CREATE EXTERNAL TABLE sender_day (   account STRING, fan_out BIGINT, transfers BIGINT, currencies BIGINT, first_ts TIMESTAMP, last_ts TIMESTAMP) PARTITIONED BY (tx_date DATE) STORED AS ORC LOCATION '/aml/hive/sender_day' TBLPROPERTIES ('external.table.purge'='true')
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=aml_20261229141100_aa54694f-478b-46ae-b432-570260226de3); Time taken: 0.028 seconds
+No rows affected (0.052 seconds)
+No rows affected (0.01 seconds)
+INFO  : Compiling command(queryId=aml_20261229141100_9d3ed8da-3486-4474-a0bd-11170199160a): INSERT OVERWRITE TABLE sender_day PARTITION (tx_date) SELECT src, COUNT(DISTINCT dst), COUNT(*), COUNT(DISTINCT payment_currency), MIN(ts), MAX(ts), tx_date FROM transactions GROUP BY src, tx_date
+INFO  : No Stats for aml@transactions, Columns: dst, src, ts, payment_currency
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:src, type:string, comment:null), FieldSchema(name:_c1, type:bigint, comment:null), FieldSchema(name:_c2, type:bigint, comment:null), FieldSchema(name:_c3, type:bigint, comment:null), FieldSchema(name:_c4, type:timestamp, comment:null), FieldSchema(name:_c5, type:timestamp, comment:null), FieldSchema(name:tx_date, type:date, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=aml_20261229141100_9d3ed8da-3486-4474-a0bd-11170199160a); Time taken: 1.672 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=aml_20261229141100_9d3ed8da-3486-4474-a0bd-11170199160a): INSERT OVERWRITE TABLE sender_day PARTITION (tx_date) SELECT src, COUNT(DISTINCT dst), COUNT(*), COUNT(DISTINCT payment_currency), MIN(ts), MAX(ts), tx_date FROM transactions GROUP BY src, tx_date
+INFO  : Query ID = aml_20261229141100_9d3ed8da-3486-4474-a0bd-11170199160a
+INFO  : Total jobs = 1
+INFO  : Launching Job 1 out of 1
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Subscribed to counters: [] for queryId: aml_20261229141100_9d3ed8da-3486-4474-a0bd-11170199160a
+INFO  : Tez session hasn't been created yet. Opening session
+INFO  : Dag name: INSERT OVERWRITE TABL......P BY src, tx_date (Stage-1)
+INFO  : Modified tez.runtime.io.sort.mb to 50
+INFO  : HS2 Host: [space-sandbox], Query ID: [aml_20261229141100_9d3ed8da-3486-4474-a0bd-11170199160a], Dag ID: [dag_1798553463366_0001_1], DAG App ID: [application_1798553463366_0001], DAG App address: [space-sandbox]
+INFO  : Status: Running (Executing on YARN cluster with App id application_1798553463366_0001)
+
+INFO  : Starting task [Stage-2:DEPENDENCY_COLLECTION] in serial mode
+INFO  : Starting task [Stage-0:MOVE] in serial mode
+INFO  : Loading data to table aml.sender_day partition (tx_date=null) from hdfs://127.0.0.1:9000/aml/hive/sender_day/.hive-staging_hive_2026-12-29_14-11-00_954_8244743222217179902-1/-ext-10000
+INFO  : 
+
+INFO  : Time taken to load dynamic partitions:	 0.223 seconds
+INFO  : Time taken for adding to write entity:	 0.002 seconds
+INFO  : Time taken to move files:	 0 ms
+INFO  : Starting task [Stage-3:STATS] in serial mode
+INFO  : Executing stats task
+INFO  : Partition {tx_date=2022-09-01} stats: [numFiles=1, numRows=419586, totalSize=4696120, rawDataSize=85595544, numFilesErasureCoded=0]
+INFO  : Partition {tx_date=2022-09-02} stats: [numFiles=1, numRows=215524, totalSize=2731159, rawDataSize=43966896, numFilesErasureCoded=0]
+INFO  : Partition {tx_date=2022-09-03} stats: [numFiles=1, numRows=75594, totalSize=934122, rawDataSize=15345582, numFilesErasureCoded=0]
+INFO  : Partition {tx_date=2022-09-04} stats: [numFiles=1, numRows=75705, totalSize=929114, rawDataSize=15368115, numFilesErasureCoded=0]
+INFO  : Partition {tx_date=2022-09-05} stats: [numFiles=1, numRows=120502, totalSize=1465185, rawDataSize=24461906, numFilesErasureCoded=0]
+INFO  : Partition {tx_date=2022-09-06} stats: [numFiles=1, numRows=119982, totalSize=1493963, rawDataSize=24356346, numFilesErasureCoded=0]
+INFO  : Partition {tx_date=2022-09-07} stats: [numFiles=1, numRows=120537, totalSize=1472556, rawDataSize=24469011, numFilesErasureCoded=0]
+INFO  : Partition {tx_date=2022-09-08} stats: [numFiles=1, numRows=120603, totalSize=1455339, rawDataSize=24482409, numFilesErasureCoded=0]
+INFO  : Partition {tx_date=2022-09-09} stats: [numFiles=1, numRows=205694, totalSize=2564801, rawDataSize=41961576, numFilesErasureCoded=0]
+INFO  : Partition {tx_date=2022-09-10} stats: [numFiles=1, numRows=76513, totalSize=950734, rawDataSize=15532139, numFilesErasureCoded=0]
+INFO  : Partition {tx_date=2022-09-11} stats: [numFiles=1, numRows=184, totalSize=3735, rawDataSize=37352, numFilesErasureCoded=0]
+INFO  : Partition {tx_date=2022-09-12} stats: [numFiles=1, numRows=133, totalSize=2933, rawDataSize=26999, numFilesErasureCoded=0]
+INFO  : Partition {tx_date=2022-09-13} stats: [numFiles=1, numRows=85, totalSize=2207, rawDataSize=17255, numFilesErasureCoded=0]
+INFO  : Partition {tx_date=2022-09-14} stats: [numFiles=1, numRows=49, totalSize=1655, rawDataSize=9947, numFilesErasureCoded=0]
+INFO  : Partition {tx_date=2022-09-15} stats: [numFiles=1, numRows=11, totalSize=977, rawDataSize=2233, numFilesErasureCoded=0]
+INFO  : Partition {tx_date=2022-09-16} stats: [numFiles=1, numRows=9, totalSize=929, rawDataSize=1818, numFilesErasureCoded=0]
+INFO  : Partition {tx_date=2022-09-17} stats: [numFiles=1, numRows=7, totalSize=865, rawDataSize=1421, numFilesErasureCoded=0]
+INFO  : Partition {tx_date=2022-09-18} stats: [numFiles=1, numRows=2, totalSize=776, rawDataSize=408, numFilesErasureCoded=0]
+INFO  : StatsTask took 248
+INFO  : Completed executing command(queryId=aml_20261229141100_9d3ed8da-3486-4474-a0bd-11170199160a); Time taken: 49.265 seconds
+1,550,720 rows affected (50.95 seconds)
+Beeline version 4.2.1 by Apache Hive
+Closing: 0: jdbc:hive2://127.0.0.1:10000/

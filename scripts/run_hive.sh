@@ -11,9 +11,11 @@ bee() {
 }
 # Its line editor also mangles multi-line files, so each file is passed inline, comments removed.
 statements() { sed "/^--/d" "$1" | tr "\n" " "; }
+# Drops the redrawn progress table and duplicate-logger warnings; everything else is kept as printed.
+clean() { sed -E 's/\x1b\[[0-9;]*[A-Za-z]//g' | grep -vE '^(-{60,}|SLF4J:.*| *VERTICES[: ].*|(Map|Reducer) [0-9]+ .*(container).*)$'; }
 mkdir -p "$REPO/evidence/hive"
-bee -e "$(statements "$REPO/hive/01_tables.sql")" > "$REPO/evidence/hive/01_tables.log" 2>&1
-bee -e "$(statements "$REPO/hive/02_reports.sql")" > "$REPO/evidence/hive/02_reports.log" 2>&1
+bee -e "$(statements "$REPO/hive/01_tables.sql")" 2>&1 | clean > "$REPO/evidence/hive/01_tables.log"
+bee -e "$(statements "$REPO/hive/02_reports.sql")" 2>&1 | clean > "$REPO/evidence/hive/02_reports.log"
 bee --outputformat=csv2 --showHeader=true --silent=true -e "SELECT account, tx_date, fan_out FROM aml.sender_day" \
   | grep -E '^(account,|[^ ]+,20[0-9-]+,[0-9]+$)' > "$REPO/data/hive_fanout.csv"
 bee --outputformat=csv2 --showHeader=false --silent=true -e "SELECT COUNT(*) FROM aml.transactions" \

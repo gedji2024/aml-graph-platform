@@ -1,0 +1,203 @@
+Connecting to jdbc:hive2://127.0.0.1:10000/
+Connected to: Apache Hive (version 4.2.1)
+Driver: Hive JDBC (version 4.2.1)
+Transaction isolation: TRANSACTION_REPEATABLE_READ
+INFO  : Compiling command(queryId=aml_20261229141154_f1b75427-026e-4abf-8eed-3d9b744350c9): USE aml
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:null, properties:null)
+INFO  : Completed compiling command(queryId=aml_20261229141154_f1b75427-026e-4abf-8eed-3d9b744350c9); Time taken: 0.015 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=aml_20261229141154_f1b75427-026e-4abf-8eed-3d9b744350c9): USE aml
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=aml_20261229141154_f1b75427-026e-4abf-8eed-3d9b744350c9); Time taken: 0.007 seconds
+No rows affected (0.064 seconds)
+INFO  : Compiling command(queryId=aml_20261229141154_32fd9e48-522d-4a4c-8b33-e769537935f8): SHOW PARTITIONS transactions
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:partition, type:string, comment:from deserializer)], properties:null)
+INFO  : Completed compiling command(queryId=aml_20261229141154_32fd9e48-522d-4a4c-8b33-e769537935f8); Time taken: 0.038 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=aml_20261229141154_32fd9e48-522d-4a4c-8b33-e769537935f8): SHOW PARTITIONS transactions
+INFO  : Starting task [Stage-0:DDL] in serial mode
+INFO  : Completed executing command(queryId=aml_20261229141154_32fd9e48-522d-4a4c-8b33-e769537935f8); Time taken: 0.017 seconds
++---------------------+
+|      partition      |
++---------------------+
+| tx_date=2022-09-01  |
+| tx_date=2022-09-02  |
+| tx_date=2022-09-03  |
+| tx_date=2022-09-04  |
+| tx_date=2022-09-05  |
+| tx_date=2022-09-06  |
+| tx_date=2022-09-07  |
+| tx_date=2022-09-08  |
+| tx_date=2022-09-09  |
+| tx_date=2022-09-10  |
+| tx_date=2022-09-11  |
+| tx_date=2022-09-12  |
+| tx_date=2022-09-13  |
+| tx_date=2022-09-14  |
+| tx_date=2022-09-15  |
+| tx_date=2022-09-16  |
+| tx_date=2022-09-17  |
+| tx_date=2022-09-18  |
++---------------------+
+18 rows selected (0.134 seconds)
+INFO  : Compiling command(queryId=aml_20261229141155_714787d9-396f-4c1b-bee5-44847e2d31cb): SELECT tx_date, COUNT(*) AS transactions, SUM(is_laundering) AS labelled FROM transactions GROUP BY tx_date ORDER BY tx_date
+INFO  : No Stats for aml@transactions, Columns: is_laundering
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:tx_date, type:date, comment:null), FieldSchema(name:transactions, type:bigint, comment:null), FieldSchema(name:labelled, type:bigint, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=aml_20261229141155_714787d9-396f-4c1b-bee5-44847e2d31cb); Time taken: 0.194 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=aml_20261229141155_714787d9-396f-4c1b-bee5-44847e2d31cb): SELECT tx_date, COUNT(*) AS transactions, SUM(is_laundering) AS labelled FROM transactions GROUP BY tx_date ORDER BY tx_date
+INFO  : Query ID = aml_20261229141155_714787d9-396f-4c1b-bee5-44847e2d31cb
+INFO  : Total jobs = 1
+INFO  : Launching Job 1 out of 1
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Subscribed to counters: [] for queryId: aml_20261229141155_714787d9-396f-4c1b-bee5-44847e2d31cb
+INFO  : Tez session hasn't been created yet. Opening session
+INFO  : Dag name: SELECT tx_date, COUNT...... ORDER BY tx_date (Stage-1)
+INFO  : HS2 Host: [space-sandbox], Query ID: [aml_20261229141155_714787d9-396f-4c1b-bee5-44847e2d31cb], Dag ID: [dag_1798553515336_0001_1], DAG App ID: [application_1798553515336_0001], DAG App address: [space-sandbox]
+INFO  : Status: Running (Executing on YARN cluster with App id application_1798553515336_0001)
+
+INFO  : Completed executing command(queryId=aml_20261229141155_714787d9-396f-4c1b-bee5-44847e2d31cb); Time taken: 4.274 seconds
++-------------+---------------+-----------+
+|   tx_date   | transactions  | labelled  |
++-------------+---------------+-----------+
+| 2022-09-01  | 1114921       | 322       |
+| 2022-09-02  | 754449        | 408       |
+| 2022-09-03  | 207382        | 391       |
+| 2022-09-04  | 207430        | 407       |
+| 2022-09-05  | 482650        | 471       |
+| 2022-09-06  | 482089        | 531       |
+| 2022-09-07  | 482751        | 497       |
+| 2022-09-08  | 482773        | 539       |
+| 2022-09-09  | 654467        | 514       |
+| 2022-09-10  | 208325        | 442       |
+| 2022-09-11  | 396           | 232       |
+| 2022-09-12  | 281           | 170       |
+| 2022-09-13  | 184           | 106       |
+| 2022-09-14  | 121           | 70        |
+| 2022-09-15  | 46            | 28        |
+| 2022-09-16  | 46            | 26        |
+| 2022-09-17  | 23            | 15        |
+| 2022-09-18  | 11            | 8         |
++-------------+---------------+-----------+
+18 rows selected (4.493 seconds)
+INFO  : Compiling command(queryId=aml_20261229141159_e7593f2b-22bc-4e44-9a17-caddfe597c0e): SELECT payment_format, COUNT(*) AS transactions, SUM(is_laundering) AS labelled,        ROUND(100 * AVG(is_laundering), 4) AS labelled_pct FROM transactions WHERE tx_date <= DATE '2022-09-06' GROUP BY payment_format ORDER BY labelled DESC
+INFO  : No Stats for aml@transactions, Columns: is_laundering, payment_format
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:payment_format, type:string, comment:null), FieldSchema(name:transactions, type:bigint, comment:null), FieldSchema(name:labelled, type:bigint, comment:null), FieldSchema(name:labelled_pct, type:double, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=aml_20261229141159_e7593f2b-22bc-4e44-9a17-caddfe597c0e); Time taken: 0.376 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=aml_20261229141159_e7593f2b-22bc-4e44-9a17-caddfe597c0e): SELECT payment_format, COUNT(*) AS transactions, SUM(is_laundering) AS labelled,        ROUND(100 * AVG(is_laundering), 4) AS labelled_pct FROM transactions WHERE tx_date <= DATE '2022-09-06' GROUP BY payment_format ORDER BY labelled DESC
+INFO  : Query ID = aml_20261229141159_e7593f2b-22bc-4e44-9a17-caddfe597c0e
+INFO  : Total jobs = 1
+INFO  : Launching Job 1 out of 1
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Subscribed to counters: [] for queryId: aml_20261229141159_e7593f2b-22bc-4e44-9a17-caddfe597c0e
+INFO  : Session is already open
+INFO  : Dag name: SELECT payment_format...... BY labelled DESC (Stage-1)
+INFO  : HS2 Host: [space-sandbox], Query ID: [aml_20261229141159_e7593f2b-22bc-4e44-9a17-caddfe597c0e], Dag ID: [dag_1798553515336_0001_2], DAG App ID: [application_1798553515336_0001], DAG App address: [space-sandbox]
+INFO  : Status: Running (Executing on YARN cluster with App id application_1798553515336_0001)
+
+INFO  : Completed executing command(queryId=aml_20261229141159_e7593f2b-22bc-4e44-9a17-caddfe597c0e); Time taken: 2.651 seconds
++-----------------+---------------+-----------+---------------+
+| payment_format  | transactions  | labelled  | labelled_pct  |
++-----------------+---------------+-----------+---------------+
+| ACH             | 363584        | 2104      | 0.5787        |
+| Cheque          | 1120215       | 205       | 0.0183        |
+| Credit Card     | 790260        | 123       | 0.0156        |
+| Cash            | 295797        | 64        | 0.0216        |
+| Bitcoin         | 93119         | 34        | 0.0365        |
+| Reinvestment    | 481056        | 0         | 0.0           |
+| Wire            | 104890        | 0         | 0.0           |
++-----------------+---------------+-----------+---------------+
+7 rows selected (3.048 seconds)
+INFO  : Compiling command(queryId=aml_20261229141202_0b43700e-1e33-451d-a758-59a906d0e121): SELECT tx_date, account, fan_out, transfers FROM (   SELECT tx_date, account, fan_out, transfers,          ROW_NUMBER() OVER (PARTITION BY tx_date ORDER BY fan_out DESC, account) AS r   FROM sender_day WHERE tx_date BETWEEN DATE '2022-09-07' AND DATE '2022-09-10') t WHERE r <= 3 ORDER BY tx_date, r
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:tx_date, type:date, comment:null), FieldSchema(name:account, type:string, comment:null), FieldSchema(name:fan_out, type:bigint, comment:null), FieldSchema(name:transfers, type:bigint, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=aml_20261229141202_0b43700e-1e33-451d-a758-59a906d0e121); Time taken: 0.238 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=aml_20261229141202_0b43700e-1e33-451d-a758-59a906d0e121): SELECT tx_date, account, fan_out, transfers FROM (   SELECT tx_date, account, fan_out, transfers,          ROW_NUMBER() OVER (PARTITION BY tx_date ORDER BY fan_out DESC, account) AS r   FROM sender_day WHERE tx_date BETWEEN DATE '2022-09-07' AND DATE '2022-09-10') t WHERE r <= 3 ORDER BY tx_date, r
+INFO  : Query ID = aml_20261229141202_0b43700e-1e33-451d-a758-59a906d0e121
+INFO  : Total jobs = 1
+INFO  : Launching Job 1 out of 1
+INFO  : Starting task [Stage-1:MAPRED] in serial mode
+INFO  : Subscribed to counters: [] for queryId: aml_20261229141202_0b43700e-1e33-451d-a758-59a906d0e121
+INFO  : Session is already open
+INFO  : Dag name: SELECT tx_date, accou......DER BY tx_date, r (Stage-1)
+INFO  : HS2 Host: [space-sandbox], Query ID: [aml_20261229141202_0b43700e-1e33-451d-a758-59a906d0e121], Dag ID: [dag_1798553515336_0001_3], DAG App ID: [application_1798553515336_0001], DAG App address: [space-sandbox]
+INFO  : Status: Running (Executing on YARN cluster with App id application_1798553515336_0001)
+
+INFO  : Completed executing command(queryId=aml_20261229141202_0b43700e-1e33-451d-a758-59a906d0e121); Time taken: 3.057 seconds
++-------------+----------------+----------+------------+
+|   tx_date   |    account     | fan_out  | transfers  |
++-------------+----------------+----------+------------+
+| 2022-09-07  | 070_100428660  | 9220     | 18661      |
+| 2022-09-07  | 070_1004286A8  | 5656     | 11332      |
+| 2022-09-07  | 070_100428978  | 1129     | 2261       |
+| 2022-09-08  | 070_100428660  | 9220     | 18661      |
+| 2022-09-08  | 070_1004286A8  | 5656     | 11332      |
+| 2022-09-08  | 070_100428978  | 1129     | 2261       |
+| 2022-09-09  | 070_100428660  | 10922    | 22542      |
+| 2022-09-09  | 070_1004286A8  | 6737     | 13834      |
+| 2022-09-09  | 070_100428978  | 1345     | 2747       |
+| 2022-09-10  | 070_100428660  | 3756     | 7440       |
+| 2022-09-10  | 070_1004286A8  | 2340     | 4573       |
+| 2022-09-10  | 070_100428978  | 455      | 897        |
++-------------+----------------+----------+------------+
+12 rows selected (3.31 seconds)
+INFO  : Compiling command(queryId=aml_20261229141205_4e99cdeb-5414-4e11-ba83-1f83a0632bb3): EXPLAIN SELECT COUNT(*) FROM transactions WHERE tx_date = DATE '2022-09-09' AND payment_format = 'ACH'
+INFO  : No Stats for aml@transactions, Columns: payment_format
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:Explain, type:string, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=aml_20261229141205_4e99cdeb-5414-4e11-ba83-1f83a0632bb3); Time taken: 0.131 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=aml_20261229141205_4e99cdeb-5414-4e11-ba83-1f83a0632bb3): EXPLAIN SELECT COUNT(*) FROM transactions WHERE tx_date = DATE '2022-09-09' AND payment_format = 'ACH'
+INFO  : Starting task [Stage-3:EXPLAIN] in serial mode
+INFO  : Completed executing command(queryId=aml_20261229141205_4e99cdeb-5414-4e11-ba83-1f83a0632bb3); Time taken: 0.024 seconds
++----------------------------------------------------+
+|                      Explain                       |
++----------------------------------------------------+
+| Plan optimized by CBO.                             |
+|                                                    |
+| Vertex dependency in root stage                    |
+| Reducer 2 <- Map 1 (CUSTOM_SIMPLE_EDGE)            |
+|                                                    |
+| Stage-0                                            |
+|   Fetch Operator                                   |
+|     limit:-1                                       |
+|     Stage-1                                        |
+|       Reducer 2 vectorized                         |
+|       File Output Operator [FS_14]                 |
+|         Group By Operator [GBY_13] (rows=1 width=192) |
+|           Output:["_col0"],aggregations:["count(VALUE._col0)"] |
+|         <-Map 1 [CUSTOM_SIMPLE_EDGE] vectorized    |
+|           PARTITION_ONLY_SHUFFLE [RS_12]           |
+|             Group By Operator [GBY_11] (rows=1 width=192) |
+|               Output:["_col0"],aggregations:["count()"] |
+|               Select Operator [SEL_10] (rows=4 width=172) |
+|                 Filter Operator [FIL_9] (rows=4 width=172) |
+|                   predicate:(payment_format = 'ACH') |
+|                   TableScan [TS_0] (rows=228241 width=172) |
+|                     aml@transactions,transactions,Tbl:PARTIAL,Col:NONE,Output:["payment_format"] |
+|                                                    |
++----------------------------------------------------+
+23 rows selected (0.168 seconds)
+INFO  : Compiling command(queryId=aml_20261229141206_b60050b6-7f2c-4b81-a709-d0762c787438): EXPLAIN DEPENDENCY SELECT COUNT(*) FROM transactions WHERE tx_date = DATE '2022-09-09' AND payment_format = 'ACH'
+INFO  : No Stats for aml@transactions, Columns: payment_format
+INFO  : Semantic Analysis Completed (retrial = false)
+INFO  : Created Hive schema: Schema(fieldSchemas:[FieldSchema(name:Explain, type:string, comment:null)], properties:null)
+INFO  : Completed compiling command(queryId=aml_20261229141206_b60050b6-7f2c-4b81-a709-d0762c787438); Time taken: 0.133 seconds
+INFO  : Concurrency mode is disabled, not creating a lock manager
+INFO  : Executing command(queryId=aml_20261229141206_b60050b6-7f2c-4b81-a709-d0762c787438): EXPLAIN DEPENDENCY SELECT COUNT(*) FROM transactions WHERE tx_date = DATE '2022-09-09' AND payment_format = 'ACH'
+INFO  : Starting task [Stage-3:EXPLAIN] in serial mode
+INFO  : Completed executing command(queryId=aml_20261229141206_b60050b6-7f2c-4b81-a709-d0762c787438); Time taken: 0.002 seconds
++----------------------------------------------------+
+|                      Explain                       |
++----------------------------------------------------+
+| {"input_tables":[{"tablename":"aml@transactions","tabletype":"EXTERNAL_TABLE"}],"input_partitions":[{"partitionName":"aml@transactions@tx_date=2022-09-09"}]} |
++----------------------------------------------------+
+1 row selected (0.151 seconds)
+Beeline version 4.2.1 by Apache Hive
+Closing: 0: jdbc:hive2://127.0.0.1:10000/
