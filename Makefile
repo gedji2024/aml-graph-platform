@@ -21,6 +21,8 @@ fit:               ## choose settings on train and validation, then freeze them
 	$(PY) -m amlgraph.fit_rules
 evaluate:          ## score the test days with the frozen settings
 	$(PY) -m amlgraph.evaluate
+	$(PY) -m amlgraph.plot_pr
+	$(PY) -m amlgraph.artifact_check
 stores:            ## PostgreSQL, MongoDB, Elasticsearch, Cassandra
 	scripts/run_stores.sh
 graph:             ## Neo4j import, Cypher queries, cross-engine checks

@@ -1,0 +1,13 @@
+{"system": "model_tabular", "num_leaves": 15, "min_child_samples": 50, "learning_rate": 0.05, "trees": 171, "validation_ap": 0.0748211612584178}
+{"system": "model_tabular", "num_leaves": 15, "min_child_samples": 300, "learning_rate": 0.05, "trees": 100, "validation_ap": 0.07394878154092618}
+{"system": "model_tabular", "num_leaves": 63, "min_child_samples": 50, "learning_rate": 0.05, "trees": 79, "validation_ap": 0.07566797966368244}
+{"system": "model_tabular", "num_leaves": 63, "min_child_samples": 300, "learning_rate": 0.05, "trees": 31, "validation_ap": 0.07628232957222801}
+{"system": "model_graph", "num_leaves": 15, "min_child_samples": 50, "learning_rate": 0.05, "trees": 490, "validation_ap": 0.595484648709081}
+{"system": "model_graph", "num_leaves": 15, "min_child_samples": 300, "learning_rate": 0.05, "trees": 847, "validation_ap": 0.5955620364800324}
+{"system": "model_graph", "num_leaves": 63, "min_child_samples": 50, "learning_rate": 0.05, "trees": 255, "validation_ap": 0.5956662022807409}
+{"system": "model_graph", "num_leaves": 63, "min_child_samples": 300, "learning_rate": 0.05, "trees": 294, "validation_ap": 0.5939110903623174}
+frozen settings written to /home/user/workspace/aml-graph-platform/results/frozen.json
+
+real	7m31.976s
+user	27m15.258s
+sys	0m8.108s

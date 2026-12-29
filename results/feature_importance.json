@@ -1,0 +1,172 @@
+[
+  {
+    "feature": "payment_format",
+    "gain_share": 0.2157,
+    "splits": 146
+  },
+  {
+    "feature": "pair_prior",
+    "gain_share": 0.1255,
+    "splits": 383
+  },
+  {
+    "feature": "amount_rel",
+    "gain_share": 0.1078,
+    "splits": 1557
+  },
+  {
+    "feature": "src_hist_in_cnt",
+    "gain_share": 0.0842,
+    "splits": 529
+  },
+  {
+    "feature": "dst_secs_since_in",
+    "gain_share": 0.0747,
+    "splits": 1456
+  },
+  {
+    "feature": "src_hist_out_deg",
+    "gain_share": 0.0502,
+    "splits": 362
+  },
+  {
+    "feature": "src_secs_since_in",
+    "gain_share": 0.0422,
+    "splits": 1353
+  },
+  {
+    "feature": "src_secs_since_out",
+    "gain_share": 0.0415,
+    "splits": 1053
+  },
+  {
+    "feature": "dst_secs_since_out",
+    "gain_share": 0.0319,
+    "splits": 1456
+  },
+  {
+    "feature": "dst_hist_in_deg",
+    "gain_share": 0.028,
+    "splits": 358
+  },
+  {
+    "feature": "reverse_prior",
+    "gain_share": 0.0225,
+    "splits": 146
+  },
+  {
+    "feature": "dst_hist_in_cnt",
+    "gain_share": 0.0224,
+    "splits": 650
+  },
+  {
+    "feature": "src_hist_out_cnt",
+    "gain_share": 0.0183,
+    "splits": 593
+  },
+  {
+    "feature": "hour",
+    "gain_share": 0.0174,
+    "splits": 806
+  },
+  {
+    "feature": "dst_day_in_amt",
+    "gain_share": 0.0136,
+    "splits": 708
+  },
+  {
+    "feature": "payment_currency",
+    "gain_share": 0.0121,
+    "splits": 601
+  },
+  {
+    "feature": "src_day_out_cnt",
+    "gain_share": 0.0096,
+    "splits": 378
+  },
+  {
+    "feature": "src_day_in_amt",
+    "gain_share": 0.0094,
+    "splits": 428
+  },
+  {
+    "feature": "dst_hist_out_cnt",
+    "gain_share": 0.0089,
+    "splits": 438
+  },
+  {
+    "feature": "src_day_out_amt",
+    "gain_share": 0.0079,
+    "splits": 382
+  },
+  {
+    "feature": "dst_day_out_amt",
+    "gain_share": 0.0076,
+    "splits": 399
+  },
+  {
+    "feature": "src_day_in_cnt",
+    "gain_share": 0.0067,
+    "splits": 234
+  },
+  {
+    "feature": "dst_day_in_deg",
+    "gain_share": 0.0063,
+    "splits": 164
+  },
+  {
+    "feature": "src_hist_in_deg",
+    "gain_share": 0.006,
+    "splits": 206
+  },
+  {
+    "feature": "dst_day_in_cnt",
+    "gain_share": 0.0057,
+    "splits": 252
+  },
+  {
+    "feature": "src_day_out_deg",
+    "gain_share": 0.0055,
+    "splits": 246
+  },
+  {
+    "feature": "self_transfer",
+    "gain_share": 0.0048,
+    "splits": 42
+  },
+  {
+    "feature": "dst_hist_out_deg",
+    "gain_share": 0.0036,
+    "splits": 202
+  },
+  {
+    "feature": "same_bank",
+    "gain_share": 0.0029,
+    "splits": 20
+  },
+  {
+    "feature": "cross_currency",
+    "gain_share": 0.0026,
+    "splits": 37
+  },
+  {
+    "feature": "dst_day_out_cnt",
+    "gain_share": 0.0022,
+    "splits": 125
+  },
+  {
+    "feature": "src_day_in_deg",
+    "gain_share": 0.0016,
+    "splits": 56
+  },
+  {
+    "feature": "dst_day_out_deg",
+    "gain_share": 0.0007,
+    "splits": 43
+  },
+  {
+    "feature": "closed_triangles",
+    "gain_share": 0.0,
+    "splits": 1
+  }
+]

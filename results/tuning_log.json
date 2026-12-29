@@ -7,65 +7,6 @@
     "train": 2530,
     "validation": 1036
   },
-  "rules": {
-    "combinations_tried": 625,
-    "best_five": [
-      {
-        "quantiles": {
-          "R1_large_amount": 0.99,
-          "R2_fan_out": 0.9,
-          "R3_fan_in": 0.999,
-          "R4_pass_through": 0.999
-        },
-        "validation_ap": 0.015419150546959748
-      },
-      {
-        "quantiles": {
-          "R1_large_amount": 0.99,
-          "R2_fan_out": 0.9,
-          "R3_fan_in": 0.999,
-          "R4_pass_through": 0.995
-        },
-        "validation_ap": 0.015340508393059192
-      },
-      {
-        "quantiles": {
-          "R1_large_amount": 0.99,
-          "R2_fan_out": 0.9,
-          "R3_fan_in": 0.999,
-          "R4_pass_through": 0.95
-        },
-        "validation_ap": 0.015307035462348639
-      },
-      {
-        "quantiles": {
-          "R1_large_amount": 0.99,
-          "R2_fan_out": 0.9,
-          "R3_fan_in": 0.999,
-          "R4_pass_through": 0.99
-        },
-        "validation_ap": 0.015277792475582766
-      },
-      {
-        "quantiles": {
-          "R1_large_amount": 0.99,
-          "R2_fan_out": 0.95,
-          "R3_fan_in": 0.999,
-          "R4_pass_through": 0.9
-        },
-        "validation_ap": 0.015091895690177774
-      }
-    ],
-    "worst": {
-      "quantiles": {
-        "R1_large_amount": 0.9,
-        "R2_fan_out": 0.9,
-        "R3_fan_in": 0.99,
-        "R4_pass_through": 0.95
-      },
-      "validation_ap": 0.009184167942262195
-    }
-  },
   "models": [
     {
       "system": "model_tabular",
@@ -131,5 +72,64 @@
       "trees": 294,
       "validation_ap": 0.5939110903623174
     }
-  ]
+  ],
+  "rules": {
+    "combinations_tried": 625,
+    "best_five": [
+      {
+        "quantiles": {
+          "R1_large_amount": 0.99,
+          "R2_fan_out": 0.9,
+          "R3_fan_in": 0.999,
+          "R4_pass_through": 0.999
+        },
+        "validation_ap": 0.015419150546959748
+      },
+      {
+        "quantiles": {
+          "R1_large_amount": 0.99,
+          "R2_fan_out": 0.9,
+          "R3_fan_in": 0.999,
+          "R4_pass_through": 0.995
+        },
+        "validation_ap": 0.015340508393059192
+      },
+      {
+        "quantiles": {
+          "R1_large_amount": 0.99,
+          "R2_fan_out": 0.9,
+          "R3_fan_in": 0.999,
+          "R4_pass_through": 0.95
+        },
+        "validation_ap": 0.015307035462348639
+      },
+      {
+        "quantiles": {
+          "R1_large_amount": 0.99,
+          "R2_fan_out": 0.9,
+          "R3_fan_in": 0.999,
+          "R4_pass_through": 0.99
+        },
+        "validation_ap": 0.015277792475582766
+      },
+      {
+        "quantiles": {
+          "R1_large_amount": 0.99,
+          "R2_fan_out": 0.95,
+          "R3_fan_in": 0.999,
+          "R4_pass_through": 0.9
+        },
+        "validation_ap": 0.015091895690177774
+      }
+    ],
+    "worst": {
+      "quantiles": {
+        "R1_large_amount": 0.9,
+        "R2_fan_out": 0.9,
+        "R3_fan_in": 0.99,
+        "R4_pass_through": 0.95
+      },
+      "validation_ap": 0.009184167942262195
+    }
+  }
 }

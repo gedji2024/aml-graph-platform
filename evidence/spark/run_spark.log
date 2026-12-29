@@ -1,21 +1,21 @@
 == ingest
 WARNING: Using incubator modules: jdk.incubator.vector
 Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
-26/12/29 13:55:18 WARN Utils: Your hostname, space-sandbox, resolves to a loopback address: 127.0.0.1, but we couldn't find any external IP address!
-26/12/29 13:55:18 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+26/12/29 14:22:13 WARN Utils: Your hostname, space-sandbox, resolves to a loopback address: 127.0.0.1, but we couldn't find any external IP address!
+26/12/29 14:22:13 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
 Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
-26/12/29 13:55:19 INFO SparkContext: Running Spark version 4.0.5
-26/12/29 13:55:19 INFO SparkContext: OS info Linux, 6.1.155, amd64
-26/12/29 13:55:19 INFO SparkContext: Java version 17.0.21.1
-26/12/29 13:55:19 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/29 14:22:14 INFO SparkContext: Running Spark version 4.0.5
+26/12/29 14:22:14 INFO SparkContext: OS info Linux, 6.1.155, amd64
+26/12/29 14:22:14 INFO SparkContext: Java version 17.0.21.1
+26/12/29 14:22:14 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
 Setting Spark log level to "WARN".
-26/12/29 13:55:19 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
-26/12/29 13:55:24 WARN CSVHeaderChecker: CSV header does not conform to the schema.
+26/12/29 14:22:14 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/29 14:22:19 WARN CSVHeaderChecker: CSV header does not conform to the schema.
  Header: Timestamp, From Bank, Account, To Bank, Account, Amount Received, Receiving Currency, Amount Paid, Payment Currency, Payment Format, Is Laundering
  Schema: ts_raw, from_bank, from_account, to_bank, to_account, amount_received, receiving_currency, amount_paid, payment_currency, payment_format, is_laundering
 Expected: ts_raw but found: Timestamp
 CSV file: hdfs://127.0.0.1:9000/aml/raw/HI-Small_Trans.csv
-26/12/29 13:55:29 WARN CSVHeaderChecker: CSV header does not conform to the schema.
+26/12/29 14:22:23 WARN CSVHeaderChecker: CSV header does not conform to the schema.
  Header: Timestamp, From Bank, Account, To Bank, Account, Amount Received, Receiving Currency, Amount Paid, Payment Currency, Payment Format, Is Laundering
  Schema: ts_raw, from_bank, from_account, to_bank, to_account, amount_received, receiving_currency, amount_paid, payment_currency, payment_format, is_laundering
 Expected: ts_raw but found: Timestamp
@@ -24,17 +24,17 @@ REPORT ingest {"source_rows": 5078345, "accepted": 5078345, "rejected": 0, "patt
 == features
 WARNING: Using incubator modules: jdk.incubator.vector
 Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
-26/12/29 13:56:02 WARN Utils: Your hostname, space-sandbox, resolves to a loopback address: 127.0.0.1, but we couldn't find any external IP address!
-26/12/29 13:56:02 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
+26/12/29 14:22:57 WARN Utils: Your hostname, space-sandbox, resolves to a loopback address: 127.0.0.1, but we couldn't find any external IP address!
+26/12/29 14:22:57 WARN Utils: Set SPARK_LOCAL_IP if you need to bind to another address
 Using Spark's default log4j profile: org/apache/spark/log4j2-defaults.properties
-26/12/29 13:56:03 INFO SparkContext: Running Spark version 4.0.5
-26/12/29 13:56:03 INFO SparkContext: OS info Linux, 6.1.155, amd64
-26/12/29 13:56:03 INFO SparkContext: Java version 17.0.21.1
-26/12/29 13:56:03 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
+26/12/29 14:22:58 INFO SparkContext: Running Spark version 4.0.5
+26/12/29 14:22:58 INFO SparkContext: OS info Linux, 6.1.155, amd64
+26/12/29 14:22:58 INFO SparkContext: Java version 17.0.21.1
+26/12/29 14:22:58 WARN NativeCodeLoader: Unable to load native-hadoop library for your platform... using builtin-java classes where applicable
 Setting Spark log level to "WARN".
-26/12/29 13:56:03 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
-26/12/29 13:56:09 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
-REPORT features {"rows": 5078345, "columns": 42, "closing_a_triangle": 637, "with_reverse_edge": 4842}
+26/12/29 14:22:58 WARN SparkConf: Note that spark.local.dir will be overridden by the value set by the cluster manager (via SPARK_LOCAL_DIRS in standalone/kubernetes and LOCAL_DIRS in YARN).
+26/12/29 14:23:04 WARN SparkStringUtils: Truncated the string representation of a plan since it was too large. This behavior can be adjusted by setting 'spark.sql.debug.maxToStringFields'.
+REPORT features {"rows": 5078345, "columns": 42, "closing_a_triangle": 656, "with_reverse_edge": 4842}
 316.3 K  316.3 K  /aml/raw/HI-Small_Patterns.txt
 453.6 M  453.6 M  /aml/raw/HI-Small_Trans.csv
 107.0 K  107.0 K  /aml/bronze/patterns
@@ -64,11 +64,11 @@ Erasure Coded Block Groups:
  Corrupt block groups:		0
  Missing internal blocks:	0
  Blocks queued for replication:	0
-FSCK ended at Tue Dec 29 13:58:07 UTC 2026 in 22 milliseconds
+FSCK ended at Tue Dec 29 14:25:08 UTC 2026 in 9 milliseconds
 
 
 The filesystem under path '/aml' is HEALTHY
 
-real	2m55.512s
-user	8m42.713s
-sys	0m28.245s
+real	3m1.968s
+user	8m47.811s
+sys	0m30.569s
