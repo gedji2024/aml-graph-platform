@@ -1,6 +1,6 @@
 /*****************************************************************************
   STATUS: NOT EXECUTED. Written without access to a SAS installation.
-  Independent validation report for the transaction-monitoring model.
+  Validation report for the transaction-monitoring model.
   Data: AMLworld HI-Small, SYNTHETIC (IBM, CDLA-Sharing-1.0).
 
   To run in SAS OnDemand for Academics:
@@ -14,6 +14,7 @@
 *****************************************************************************/
 %let path = ~/sas_validation_input.csv;
 %let budget = 200;   /* alerts per day */
+%let threshold = 0.676385;  /* frozen on validation, results/frozen.json */
 %let days = 2;       /* days in each split */
 
 ods pdf file="~/aml_validation_report.pdf" style=journal;
@@ -76,6 +77,14 @@ proc sql;
   select split, max(alerts) as alerts, max(hits) as true_alerts,
          max(hits) / max(alerts) as precision format=percent8.1, max(recall) as recall format=percent8.1
   from curve where within_budget group by split;
+quit;
+
+/* Expected from Python: validation 400 alerts, 383 true; test 364 alerts, 334 true. */
+title2 "3b. Alerts at the frozen threshold";
+proc sql;
+  select split, sum(weight) as alerts, sum(is_laundering * weight) as true_alerts,
+         calculated true_alerts / calculated alerts as precision format=percent8.1
+  from scores where score >= &threshold group by split;
 quit;
 
 proc sgplot data=curve;

@@ -1,0 +1,211 @@
+Started by user admin
+Checking out git file:///var/lib/aml/ci/aml-graph-platform.git into /var/lib/aml/jenkins/workspace/aml-graph-platform@script/37b152c8de2b5d2bdfcc188e8b3380a3b45246fb6686c48349df2cf6b4a8d8c5 to read jenkins/Jenkinsfile
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository file:///var/lib/aml/ci/aml-graph-platform.git
+ > git init /var/lib/aml/jenkins/workspace/aml-graph-platform@script/37b152c8de2b5d2bdfcc188e8b3380a3b45246fb6686c48349df2cf6b4a8d8c5 # timeout=10
+Fetching upstream changes from file:///var/lib/aml/ci/aml-graph-platform.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.53.0'
+ > git fetch --tags --force --progress -- file:///var/lib/aml/ci/aml-graph-platform.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url file:///var/lib/aml/ci/aml-graph-platform.git # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git rev-parse origin/main^{commit} # timeout=10
+Checking out Revision 0ac6ac7c64b10fdf21c420a35cbcea08c937b9b3 (origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 0ac6ac7c64b10fdf21c420a35cbcea08c937b9b3 # timeout=10
+Commit message: "Run stores and graph, rewrite the loop query, add README"
+First time build. Skipping changelog.
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on Jenkins in /var/lib/aml/jenkins/workspace/aml-graph-platform
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository file:///var/lib/aml/ci/aml-graph-platform.git
+ > git init /var/lib/aml/jenkins/workspace/aml-graph-platform # timeout=10
+Fetching upstream changes from file:///var/lib/aml/ci/aml-graph-platform.git
+ > git --version # timeout=10
+ > git --version # 'git version 2.53.0'
+ > git fetch --tags --force --progress -- file:///var/lib/aml/ci/aml-graph-platform.git +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git config remote.origin.url file:///var/lib/aml/ci/aml-graph-platform.git # timeout=10
+ > git config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+ > git rev-parse origin/main^{commit} # timeout=10
+Checking out Revision 0ac6ac7c64b10fdf21c420a35cbcea08c937b9b3 (origin/main)
+ > git config core.sparsecheckout # timeout=10
+ > git checkout -f 0ac6ac7c64b10fdf21c420a35cbcea08c937b9b3 # timeout=10
+Commit message: "Run stores and graph, rewrite the loop query, add README"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-29T14:50:18.838Z] Timeout set to expire in 30 min
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Python environment)
+[Pipeline] sh
+[2026-12-29T14:50:19.175Z] + python3 -m venv .venv
+[2026-12-29T14:50:21.660Z] + .venv/bin/pip install -q -r python/requirements-test.txt
+[2026-12-29T14:50:39.625Z] 
+[2026-12-29T14:50:39.625Z] [notice] A new release of pip is available: 26.2.1 -> 26.3.1
+[2026-12-29T14:50:39.625Z] [notice] To update, run: /var/lib/aml/jenkins/workspace/aml-graph-platform/.venv/bin/python3 -m pip install --upgrade pip
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Lint)
+[Pipeline] parallel
+[Pipeline] { (Branch: Python)
+[Pipeline] { (Branch: Scala)
+[Pipeline] { (Branch: Ansible)
+[Pipeline] { (Branch: Shell)
+[Pipeline] stage
+[Pipeline] { (Python)
+[Pipeline] stage
+[Pipeline] { (Scala)
+[Pipeline] stage
+[Pipeline] { (Ansible)
+[Pipeline] stage
+[Pipeline] { (Shell)
+[Pipeline] sh
+[Pipeline] sh
+[Pipeline] sh
+[Pipeline] sh
+[2026-12-29T14:50:40.018Z] + cd python
+[2026-12-29T14:50:40.018Z] + ../.venv/bin/ruff check .
+[2026-12-29T14:50:40.018Z] All checks passed!
+[2026-12-29T14:50:40.018Z] + ../.venv/bin/ruff format --check .
+[2026-12-29T14:50:40.018Z] 19 files already formatted
+[2026-12-29T14:50:40.027Z] + cd spark
+[2026-12-29T14:50:40.027Z] + /opt/aml/sbt/bin/sbt -batch -java-home /usr/lib/jvm/java-17-openjdk-amd64 scalafmtCheckAll scalafmtSbtCheck
+[Pipeline] }
+[2026-12-29T14:50:40.047Z] + cd ansible
+[2026-12-29T14:50:40.047Z] + ansible-playbook site.yml --syntax-check
+[2026-12-29T14:50:40.067Z] + bash -n scripts/commit.sh
+[2026-12-29T14:50:40.067Z] + bash -n scripts/env.sh
+[2026-12-29T14:50:40.067Z] + bash -n scripts/get_data.sh
+[2026-12-29T14:50:40.067Z] + bash -n scripts/run_hive.sh
+[2026-12-29T14:50:40.067Z] + bash -n scripts/run_jenkins.sh
+[2026-12-29T14:50:40.067Z] + bash -n scripts/run_neo4j.sh
+[2026-12-29T14:50:40.067Z] + bash -n scripts/run_spark.sh
+[2026-12-29T14:50:40.067Z] + bash -n scripts/run_stores.sh
+[2026-12-29T14:50:40.067Z] + bash -n scripts/svc.sh
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[2026-12-29T14:50:40.959Z] 
+[2026-12-29T14:50:40.959Z] playbook: site.yml
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[2026-12-29T14:50:45.224Z] [info] [launcher] getting org.scala-sbt sbt 1.13.2  (this may take some time)...
+[2026-12-29T14:50:48.457Z] [info] [launcher] getting Scala 2.12.21 (for sbt)...
+[2026-12-29T14:50:48.707Z] [0Jjava.nio.file.AccessDeniedException: /tmp/.sbt/sbt-socket5790024537941748267
+[2026-12-29T14:50:48.707Z] 	at java.base/sun.nio.fs.UnixException.translateToIOException(UnixException.java:90)
+[2026-12-29T14:50:48.707Z] 	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:106)
+[2026-12-29T14:50:48.708Z] 	at java.base/sun.nio.fs.UnixException.rethrowAsIOException(UnixException.java:111)
+[2026-12-29T14:50:48.708Z] 	at java.base/sun.nio.fs.UnixFileSystemProvider.createDirectory(UnixFileSystemProvider.java:397)
+[2026-12-29T14:50:48.708Z] 	at java.base/java.nio.file.Files.createDirectory(Files.java:700)
+[2026-12-29T14:50:48.708Z] 	at java.base/java.nio.file.Files.createAndCheckIsDirectory(Files.java:807)
+[2026-12-29T14:50:48.708Z] 	at java.base/java.nio.file.Files.createDirectories(Files.java:793)
+[2026-12-29T14:50:48.708Z] 	at sbt.internal.BootServerSocket.<init>(BootServerSocket.java:291)
+[2026-12-29T14:50:48.708Z] 	at sbt.xMain$.getSocketOrExit(Main.scala:153)
+[2026-12-29T14:50:48.708Z] 	at sbt.xMain$.bootServerSocket$lzycompute$1(Main.scala:79)
+[2026-12-29T14:50:48.708Z] 	at sbt.xMain$.bootServerSocket$1(Main.scala:79)
+[2026-12-29T14:50:48.708Z] 	at sbt.xMain$.withStreams$1(Main.scala:87)
+[2026-12-29T14:50:48.708Z] 	at sbt.xMain$.run(Main.scala:124)
+[2026-12-29T14:50:48.708Z] 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+[2026-12-29T14:50:48.708Z] 	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
+[2026-12-29T14:50:48.708Z] 	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+[2026-12-29T14:50:48.708Z] 	at java.base/java.lang.reflect.Method.invoke(Method.java:569)
+[2026-12-29T14:50:48.708Z] 	at sbt.internal.XMainConfiguration.run(XMainConfiguration.java:59)
+[2026-12-29T14:50:48.708Z] 	at sbt.xMain.run(Main.scala:48)
+[2026-12-29T14:50:48.708Z] 	at xsbt.boot.Launch$.run$$anonfun$1(Launch.scala:132)
+[2026-12-29T14:50:48.708Z] 	at xsbt.boot.Launch$.withContextLoader(Launch.scala:157)
+[2026-12-29T14:50:48.708Z] 	at xsbt.boot.Launch$.run(Launch.scala:132)
+[2026-12-29T14:50:48.708Z] 	at xsbt.boot.Launch$.apply$$anonfun$1(Launch.scala:43)
+[2026-12-29T14:50:48.708Z] 	at xsbt.boot.Launch$.launch(Launch.scala:142)
+[2026-12-29T14:50:48.708Z] 	at xsbt.boot.Launch$.apply(Launch.scala:43)
+[2026-12-29T14:50:48.708Z] 	at xsbt.boot.Launch$.apply(Launch.scala:24)
+[2026-12-29T14:50:48.708Z] 	at xsbt.boot.Boot$.runImpl(Boot.scala:78)
+[2026-12-29T14:50:48.708Z] 	at xsbt.boot.Boot$.run(Boot.scala:74)
+[2026-12-29T14:50:48.708Z] 	at xsbt.boot.Boot$.main(Boot.scala:22)
+[2026-12-29T14:50:48.708Z] 	at xsbt.boot.Boot.main(Boot.scala)
+[2026-12-29T14:50:48.708Z] [error] [launcher] error during sbt launcher: java.nio.file.AccessDeniedException: /tmp/.sbt/sbt-socket5790024537941748267
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[2026-12-29T14:50:48.817Z] Failed in branch Scala
+[Pipeline] // parallel
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Python tests)
+Stage "Python tests" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Scala tests)
+Stage "Scala tests" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Build)
+Stage "Build" skipped due to earlier failure(s)
+[Pipeline] getContext
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] junit
+[2026-12-29T14:50:49.077Z] Recording test results
+[2026-12-29T14:50:49.085Z] No test report files were found. Configuration error?
+Error when executing always post condition:
+Also:   org.jenkinsci.plugins.workflow.actions.ErrorAction$ErrorId: 851d6a78-4150-4ca4-940f-0028dd2e4a9c
+hudson.AbortException: No test report files were found. Configuration error?
+	at PluginClassLoader for junit//hudson.tasks.junit.JUnitParser$ParseResultCallable.invoke(JUnitParser.java:294)
+	at hudson.FilePath.act(FilePath.java:1251)
+	at hudson.FilePath.act(FilePath.java:1234)
+	at PluginClassLoader for junit//hudson.tasks.junit.JUnitParser.parseResult(JUnitParser.java:187)
+	at PluginClassLoader for junit//hudson.tasks.junit.JUnitResultArchiver.parse(JUnitResultArchiver.java:182)
+	at PluginClassLoader for junit//hudson.tasks.junit.JUnitResultArchiver.parseAndSummarize(JUnitResultArchiver.java:307)
+	at PluginClassLoader for junit//hudson.tasks.junit.JUnitResultArchiver.parseAndSummarize(JUnitResultArchiver.java:277)
+	at PluginClassLoader for junit//hudson.tasks.junit.pipeline.JUnitResultsStepExecution.run(JUnitResultsStepExecution.java:62)
+	at PluginClassLoader for junit//hudson.tasks.junit.pipeline.JUnitResultsStepExecution.run(JUnitResultsStepExecution.java:27)
+	at PluginClassLoader for workflow-step-api//org.jenkinsci.plugins.workflow.steps.SynchronousNonBlockingStepExecution.lambda$start$0(SynchronousNonBlockingStepExecution.java:49)
+	at java.base/java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:572)
+	at java.base/java.util.concurrent.FutureTask.run(FutureTask.java:317)
+	at java.base/java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1144)
+	at java.base/java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:642)
+	at java.base/java.lang.Thread.run(Thread.java:1583)
+
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+ERROR: script returned exit code 1
+Finished: FAILURE

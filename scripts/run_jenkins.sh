@@ -17,12 +17,12 @@ CRUMB=$(api "$J/crumbIssuer/api/json" | python3 -c 'import json,sys; print(json.
 api -X POST -H "Jenkins-Crumb: $CRUMB" "$J/job/aml-graph-platform/build"
 state=null
 for _ in $(seq 300); do
-  state=$(api "$J/job/aml-graph-platform/$N/api/json" | python3 -c 'import json,sys; print(json.load(sys.stdin)["result"])' || echo None)
+  state=$(api "$J/job/aml-graph-platform/$N/api/json" | python3 -c 'import json,sys; print(json.load(sys.stdin)["result"])' 2> /dev/null || echo None)
   [ "$state" != None ] && break
   sleep 3
 done
 mkdir -p "$REPO/evidence/jenkins"
-api "$J/job/aml-graph-platform/$N/consoleText" > "$REPO/evidence/jenkins/console.log"
+api "$J/job/aml-graph-platform/$N/consoleText" > "$REPO/evidence/jenkins/${LOG:-console.log}"
 "$REPO/scripts/svc.sh" stop jenkins
 echo "build $N: $state"
 [ "$state" = SUCCESS ]
