@@ -118,7 +118,7 @@ It is not redistributed here. See [docs/DATA.md](docs/DATA.md).
 - The budget of 200 alerts a day is an assumption.
 - One node, no replication. MongoDB, Elasticsearch and Cassandra have no login and must stay on localhost.
 - Spark writes Parquet that Hive reads as external tables; they do not share a metastore.
-- The GitHub Actions workflow has not run yet: the repository had not been pushed when this was written.
+- GitHub Actions runs lint and the unit tests only (first run passed on 29 December 2026); it does not start the services.
 
 ## Licence
 
