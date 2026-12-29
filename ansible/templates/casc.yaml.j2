@@ -1,0 +1,27 @@
+jenkins:
+  systemMessage: "AML graph platform - local CI"
+  numExecutors: 1
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: admin
+          password: "{{ aml_jenkins_password }}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+jobs:
+  - script: >
+      pipelineJob('aml-graph-platform') {
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('file://{{ aml_data }}/ci/aml-graph-platform.git') }
+                branch('main')
+              }
+            }
+            scriptPath('jenkins/Jenkinsfile')
+          }
+        }
+      }

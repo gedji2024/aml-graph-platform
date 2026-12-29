@@ -1,0 +1,35 @@
+// Local CI. Runs on the machine deployed by ansible/site.yml.
+pipeline {
+  agent any
+  options { timestamps(); timeout(time: 30, unit: 'MINUTES') }
+  environment {
+    JAVA_HOME = '/usr/lib/jvm/java-17-openjdk-amd64'
+    SBT = '/opt/aml/sbt/bin/sbt -batch -java-home /usr/lib/jvm/java-17-openjdk-amd64'
+  }
+  stages {
+    stage('Python environment') {
+      steps { sh 'python3 -m venv .venv && .venv/bin/pip install -q -r python/requirements-test.txt' }
+    }
+    stage('Lint') {
+      parallel {
+        stage('Python') { steps { sh 'cd python && ../.venv/bin/ruff check . && ../.venv/bin/ruff format --check .' } }
+        stage('Scala') { steps { sh 'cd spark && $SBT scalafmtCheckAll scalafmtSbtCheck' } }
+        stage('Ansible') { steps { sh 'cd ansible && ansible-playbook site.yml --syntax-check' } }
+        stage('Shell') { steps { sh 'for f in scripts/*.sh; do bash -n "$f"; done' } }
+      }
+    }
+    stage('Python tests') {
+      steps { sh 'cd python && ../.venv/bin/pytest -q --junitxml=report.xml' }
+    }
+    stage('Scala tests') {
+      steps { sh 'cd spark && $SBT test' }
+    }
+    stage('Build') {
+      steps {
+        sh 'cd spark && $SBT package'
+        archiveArtifacts artifacts: 'spark/target/scala-2.13/*.jar', fingerprint: true
+      }
+    }
+  }
+  post { always { junit 'python/report.xml, spark/target/test-reports/*.xml' } }
+}

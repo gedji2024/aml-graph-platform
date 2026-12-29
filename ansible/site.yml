@@ -1,0 +1,22 @@
+---
+- name: Deploy the AML graph platform on one machine
+  hosts: aml
+  gather_facts: true
+  tasks:
+    - name: Base packages, user, directories and secrets
+      ansible.builtin.import_tasks: tasks/base.yml
+    - name: Verified vendor binaries
+      ansible.builtin.import_tasks: tasks/archives.yml
+    - name: Configuration files
+      ansible.builtin.import_tasks: tasks/config.yml
+    - name: PostgreSQL roles and databases
+      ansible.builtin.import_tasks: tasks/postgres.yml
+    - name: First-time initialisation
+      ansible.builtin.import_tasks: tasks/init.yml
+    - name: Systemd units
+      ansible.builtin.import_tasks: tasks/units.yml
+  handlers:
+    - name: Reload systemd
+      ansible.builtin.systemd_service:
+        daemon_reload: true
+      become: true

@@ -1,0 +1,26 @@
+---
+- name: Start PostgreSQL
+  become: true
+  ansible.builtin.systemd_service:
+    name: postgresql
+    state: started
+    enabled: true
+
+- name: Create application roles
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_user:
+    name: "{{ item }}"
+    password: "{{ aml_pg_password }}"
+  loop: [aml_app, hive]
+  no_log: true
+
+- name: Create databases
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_db:
+    name: "{{ item.db }}"
+    owner: "{{ item.owner }}"
+  loop:
+    - {db: aml, owner: aml_app}
+    - {db: metastore, owner: hive}

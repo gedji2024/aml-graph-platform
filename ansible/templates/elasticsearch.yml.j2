@@ -1,0 +1,11 @@
+cluster.name: aml-local
+node.name: aml-1
+path.data: {{ aml_data }}/elasticsearch
+path.logs: {{ aml_data }}/log
+http.host: 127.0.0.1
+transport.host: 127.0.0.1
+discovery.type: single-node
+# Loopback-only lab node: no TLS or users. Do not expose it.
+xpack.security.enabled: false
+xpack.ml.enabled: false
+ingest.geoip.downloader.enabled: false

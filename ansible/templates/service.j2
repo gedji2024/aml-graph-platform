@@ -1,0 +1,21 @@
+[Unit]
+Description={{ item.name }} (AML graph platform)
+After=network.target
+
+[Service]
+User={{ aml_user }}
+Group={{ aml_user }}
+WorkingDirectory={{ aml_data }}
+{% if item.java %}
+Environment="JAVA_HOME={{ item.java }}"
+{% endif %}
+{% for e in item.env %}
+Environment="{{ e }}"
+{% endfor %}
+ExecStart={{ item.exec }}
+SuccessExitStatus=143
+LimitNOFILE=100000
+TimeoutStopSec=90
+
+[Install]
+WantedBy=multi-user.target

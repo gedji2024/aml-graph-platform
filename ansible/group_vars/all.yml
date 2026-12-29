@@ -1,0 +1,110 @@
+---
+# Every binary comes from the vendor's official server and is checked against the published digest.
+aml_home: /opt/aml
+aml_data: /var/lib/aml
+aml_user: aml
+aml_cache: /opt/aml/cache
+aml_secrets: "{{ lookup('env', 'HOME') }}/.aml"
+aml_java17: /usr/lib/jvm/java-17-openjdk-amd64
+aml_java21: /usr/lib/jvm/java-21-openjdk-amd64
+
+aml_archives:
+  - name: hadoop
+    url: https://dlcdn.apache.org/hadoop/common/hadoop-3.4.3/hadoop-3.4.3.tar.gz
+    checksum: sha512:e25be7e57b4d3c5bfe83895844321a21d6cf7331266d524d8983c27cf484e576c3d79b3b60d590f8cddecf16229d0e232de2491b1b61b362ee7d67072c7290e1
+    dir: hadoop-3.4.3
+    exclude: ["*/share/doc", "*-sources.jar", "*-tests.jar"]
+  - name: spark
+    url: https://dlcdn.apache.org/spark/spark-4.0.5/spark-4.0.5-bin-hadoop3.tgz
+    checksum: sha512:c36f0e8445513d3d746d20aa051787f417477a2550b002bb4e4c3797e6152a6a04cce7121344cd11511e18642c852ca5893e872564a207ee9d8d3befe6309b20
+    dir: spark-4.0.5-bin-hadoop3
+    exclude: ["*/examples", "*/kubernetes"]
+  - name: hive
+    url: https://dlcdn.apache.org/hive/hive-4.2.1/apache-hive-4.2.1-bin.tar.gz
+    checksum: sha256:525c2d8b8ba28b808df361a8277d2af655a257d063ea2c9799790009b843a245
+    dir: apache-hive-4.2.1-bin
+    exclude: []
+  - name: tez
+    url: https://dlcdn.apache.org/tez/0.10.5/apache-tez-0.10.5-bin.tar.gz
+    checksum: sha512:aa71466ca4306bc4b4317ae8504238dd772bf970a5c839577ed98599549f902522e77ae2b4eebdefd42f57aa47dde5ad5453205298f4c2a7c1c0b9af31a4f020
+    dir: apache-tez-0.10.5-bin
+    exclude: []
+  - name: cassandra
+    url: https://dlcdn.apache.org/cassandra/5.0.9/apache-cassandra-5.0.9-bin.tar.gz
+    checksum: sha512:beaf3df6342ef1a0ccc83fa80214f250b32c35cfbb1af591b00e3fd539eef0915bc3b89f0e7ae73f6d50cbb03f6075c4e4cf32d3c46ff9c33f745542fcc925df
+    dir: apache-cassandra-5.0.9
+    exclude: []
+  - name: elasticsearch
+    url: https://artifacts.elastic.co/downloads/elasticsearch/elasticsearch-9.5.9-linux-x86_64.tar.gz
+    checksum: sha512:13a14bcd92de401564c5c5f9661f6e362a2fa2847624279554ad0aa3895b984d368573528dde836041b1e4240540a33871147ab636d9efa5e4517c32b855a9c4
+    dir: elasticsearch-9.5.9
+    exclude: ["*/modules/x-pack-ml"]
+  - name: mongodb
+    url: https://fastdl.mongodb.org/linux/mongodb-linux-x86_64-ubuntu2404-9.0.9.tgz
+    checksum: sha256:4014a778b3d8a9cbfa10d442309e81fc595abd924ddeb65e55a7e7b0db4ede59
+    dir: mongodb-linux-x86_64-ubuntu2404-9.0.9
+    exclude: []
+  - name: neo4j
+    url: https://dist.neo4j.org/neo4j-community-2026.11.0-unix.tar.gz
+    checksum: sha256:ad9ba8daaa74258e7d7d41e0dc82e388e90f802829ee1c7121bff370914188fb
+    dir: neo4j-community-2026.11.0
+    exclude: []
+  - name: sbt
+    url: https://github.com/sbt/sbt/releases/download/v1.13.2/sbt-1.13.2.tgz
+    checksum: sha256:074d603e6ffded274e59d90e717de785c6912538b477e84f2443124eecb65025
+    dir: sbt
+    exclude: []
+
+aml_files:
+  - url: https://get.jenkins.io/war-stable/2.580.3/jenkins.war
+    checksum: sha256:39f69dbd41d78b050183684f81e2eb581bf032ed1c529e5d8fa8884b5fd062e2
+    dest: jenkins.war
+  - url: https://github.com/jenkinsci/plugin-installation-manager-tool/releases/download/2.17.0/jenkins-plugin-manager-2.17.0.jar
+    checksum: sha256:791f4b82363b6ee5686c180cb203237b4452d25154102caa3c960d662714f497
+    dest: jenkins-plugin-manager.jar
+  - url: https://repo1.maven.org/maven2/org/postgresql/postgresql/42.7.15/postgresql-42.7.15.jar
+    checksum: sha1:b914f940d45e3a661e9faab38b0091f432b65c27
+    dest: postgresql-jdbc.jar
+
+# Installed as systemd units. Only aml_running is started by the playbook: the
+# reference machine has 8 GB of RAM, so the other stores are started one at a
+# time by scripts/svc.sh.
+aml_running: [aml-namenode, aml-datanode]
+aml_units:
+  - name: aml-namenode
+    java: "{{ aml_java17 }}"
+    exec: "{{ aml_home }}/hadoop/bin/hdfs namenode"
+    env: ["HADOOP_CONF_DIR={{ aml_home }}/conf/hadoop", "HADOOP_HEAPSIZE_MAX=512m", "HADOOP_LOG_DIR={{ aml_data }}/log"]
+  - name: aml-datanode
+    java: "{{ aml_java17 }}"
+    exec: "{{ aml_home }}/hadoop/bin/hdfs datanode"
+    env: ["HADOOP_CONF_DIR={{ aml_home }}/conf/hadoop", "HADOOP_HEAPSIZE_MAX=512m", "HADOOP_LOG_DIR={{ aml_data }}/log"]
+  - name: aml-hiveserver2
+    java: "{{ aml_java21 }}"
+    exec: "{{ aml_home }}/hive/bin/hive --service hiveserver2"
+    env:
+      - "HADOOP_HOME={{ aml_home }}/hadoop"
+      - "HADOOP_CONF_DIR={{ aml_home }}/conf/hadoop"
+      - "HIVE_CONF_DIR={{ aml_home }}/conf/hive"
+      - "HADOOP_CLASSPATH={{ aml_home }}/conf/tez:{{ aml_home }}/tez/*:{{ aml_home }}/tez/lib/*"
+      - "HADOOP_HEAPSIZE=3072"
+  - name: aml-cassandra
+    java: "{{ aml_java17 }}"
+    exec: "{{ aml_home }}/cassandra/bin/cassandra -f"
+    env: ["CASSANDRA_CONF={{ aml_home }}/conf/cassandra", "MAX_HEAP_SIZE=1536M", "HEAP_NEWSIZE=300M", "CASSANDRA_LOG_DIR={{ aml_data }}/log"]
+  - name: aml-elasticsearch
+    java: ""
+    exec: "{{ aml_home }}/elasticsearch/bin/elasticsearch"
+    env: ["ES_PATH_CONF={{ aml_home }}/conf/elasticsearch", "ES_JAVA_OPTS=-Xms1g -Xmx1g"]
+  - name: aml-mongodb
+    java: ""
+    exec: "{{ aml_home }}/mongodb/bin/mongod --dbpath {{ aml_data }}/mongodb --bind_ip 127.0.0.1 --port 27017 --wiredTigerCacheSizeGB 0.5"
+    env: ["GLIBC_TUNABLES=glibc.pthread.rseq=0"]
+  - name: aml-neo4j
+    java: "{{ aml_java21 }}"
+    exec: "{{ aml_home }}/neo4j/bin/neo4j console"
+    env: ["NEO4J_CONF={{ aml_home }}/conf/neo4j"]
+  - name: aml-jenkins
+    java: "{{ aml_java21 }}"
+    exec: "{{ aml_java21 }}/bin/java -Xmx768m -Djenkins.install.runSetupWizard=false -Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true -jar {{ aml_cache }}/jenkins.war --httpListenAddress=127.0.0.1 --httpPort=8088"
+    env: ["JENKINS_HOME={{ aml_data }}/jenkins", "CASC_JENKINS_CONFIG={{ aml_home }}/conf/jenkins/casc.yaml", "TMPDIR={{ aml_data }}/tmp"]

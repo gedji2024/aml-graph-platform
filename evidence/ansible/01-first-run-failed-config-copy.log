@@ -1,0 +1,111 @@
+
+PLAY [Deploy the AML graph platform on one machine] ****************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [localhost]
+
+TASK [Install OS packages] *****************************************************
+changed: [localhost]
+
+TASK [Create the service user] *************************************************
+changed: [localhost]
+
+TASK [Create directories] ******************************************************
+changed: [localhost] => (item=/opt/aml)
+changed: [localhost] => (item=/opt/aml/cache)
+changed: [localhost] => (item=/opt/aml/conf)
+changed: [localhost] => (item=/var/lib/aml)
+changed: [localhost] => (item=/var/lib/aml/log)
+changed: [localhost] => (item=/var/lib/aml/tmp)
+changed: [localhost] => (item=/var/lib/aml/hdfs)
+changed: [localhost] => (item=/var/lib/aml/hive)
+changed: [localhost] => (item=/var/lib/aml/mongodb)
+changed: [localhost] => (item=/var/lib/aml/cassandra)
+changed: [localhost] => (item=/var/lib/aml/elasticsearch)
+changed: [localhost] => (item=/var/lib/aml/neo4j)
+changed: [localhost] => (item=/var/lib/aml/neo4j/import)
+changed: [localhost] => (item=/var/lib/aml/jenkins)
+
+TASK [Create the secrets directory (outside the repository)] *******************
+changed: [localhost]
+
+TASK [Generate local passwords once] *******************************************
+ok: [localhost]
+
+TASK [Download archives and verify digests] ************************************
+changed: [localhost] => (item=hadoop)
+changed: [localhost] => (item=spark)
+changed: [localhost] => (item=hive)
+changed: [localhost] => (item=tez)
+changed: [localhost] => (item=cassandra)
+changed: [localhost] => (item=elasticsearch)
+changed: [localhost] => (item=mongodb)
+changed: [localhost] => (item=neo4j)
+changed: [localhost] => (item=sbt)
+
+TASK [Unpack archives] *********************************************************
+changed: [localhost] => (item=hadoop)
+changed: [localhost] => (item=spark)
+changed: [localhost] => (item=hive)
+changed: [localhost] => (item=tez)
+changed: [localhost] => (item=cassandra)
+changed: [localhost] => (item=elasticsearch)
+changed: [localhost] => (item=mongodb)
+changed: [localhost] => (item=neo4j)
+changed: [localhost] => (item=sbt)
+
+TASK [Point stable names at the pinned versions] *******************************
+changed: [localhost] => (item=hadoop)
+changed: [localhost] => (item=spark)
+changed: [localhost] => (item=hive)
+changed: [localhost] => (item=tez)
+changed: [localhost] => (item=cassandra)
+changed: [localhost] => (item=elasticsearch)
+changed: [localhost] => (item=mongodb)
+changed: [localhost] => (item=neo4j)
+
+TASK [Download single files and verify digests] ********************************
+changed: [localhost] => (item=jenkins.war)
+changed: [localhost] => (item=jenkins-plugin-manager.jar)
+changed: [localhost] => (item=postgresql-jdbc.jar)
+
+TASK [Give Hive the PostgreSQL driver for its metastore] ***********************
+changed: [localhost]
+
+TASK [Create configuration directories] ****************************************
+changed: [localhost] => (item=hadoop)
+changed: [localhost] => (item=hive)
+changed: [localhost] => (item=tez)
+changed: [localhost] => (item=neo4j)
+changed: [localhost] => (item=jenkins)
+
+TASK [Copy vendor default configuration where a full directory is needed] ******
+ok: [localhost] => (item={'from': 'hadoop/etc/hadoop', 'to': 'hadoop'})
+ok: [localhost] => (item={'from': 'cassandra/conf', 'to': 'cassandra'})
+ok: [localhost] => (item={'from': 'elasticsearch/config', 'to': 'elasticsearch'})
+ok: [localhost] => (item={'from': 'neo4j/conf', 'to': 'neo4j'})
+
+TASK [Write service configuration] *********************************************
+changed: [localhost] => (item={'src': 'core-site.xml.j2', 'dest': 'hadoop/core-site.xml'})
+changed: [localhost] => (item={'src': 'hdfs-site.xml.j2', 'dest': 'hadoop/hdfs-site.xml'})
+changed: [localhost] => (item={'src': 'hive-site.xml.j2', 'dest': 'hive/hive-site.xml', 'mode': '0600'})
+changed: [localhost] => (item={'src': 'tez-site.xml.j2', 'dest': 'tez/tez-site.xml'})
+changed: [localhost] => (item={'src': 'elasticsearch.yml.j2', 'dest': 'elasticsearch/elasticsearch.yml'})
+changed: [localhost] => (item={'src': 'neo4j.conf.j2', 'dest': 'neo4j/neo4j.conf'})
+changed: [localhost] => (item={'src': 'casc.yaml.j2', 'dest': 'jenkins/casc.yaml', 'mode': '0600'})
+changed: [localhost] => (item={'src': 'jenkins-plugins.txt.j2', 'dest': 'jenkins/plugins.txt'})
+
+TASK [Set Cassandra directories] ***********************************************
+[ERROR]: Task failed: Module failed: Path /opt/aml/conf/cassandra/cassandra.yaml does not exist !
+Origin: /home/user/workspace/aml-graph-platform/ansible/tasks/config.yml:46:3
+
+44     - {src: jenkins-plugins.txt.j2, dest: jenkins/plugins.txt}
+45
+46 - name: Set Cassandra directories
+     ^ column 3
+
+fatal: [localhost]: FAILED! => {"changed": false, "msg": "Path /opt/aml/conf/cassandra/cassandra.yaml does not exist !", "rc": 257}
+
+PLAY RECAP *********************************************************************
+localhost                  : ok=14   changed=11   unreachable=0    failed=1    skipped=0    rescued=0    ignored=0   
+

@@ -1,0 +1,57 @@
+---
+- name: Create configuration directories
+  become: true
+  ansible.builtin.file:
+    path: "{{ aml_home }}/conf/{{ item }}"
+    state: directory
+    owner: "{{ aml_user }}"
+    group: "{{ aml_user }}"
+    mode: "0755"
+  loop: [hadoop, hive, tez, neo4j, jenkins]
+
+# ansible.builtin.copy silently copied nothing through the version symlinks, hence cp and a marker.
+- name: Copy vendor default configuration once
+  become: true
+  become_user: "{{ aml_user }}"
+  ansible.builtin.shell:
+    cmd: >-
+      mkdir -p {{ item.to }} && cp -rTn {{ aml_home }}/{{ item.from }} {{ item.to }}
+      && touch {{ item.to }}/.vendor-defaults
+    chdir: "{{ aml_home }}/conf"
+    creates: "{{ aml_home }}/conf/{{ item.to }}/.vendor-defaults"
+  loop:
+    - {from: hadoop/etc/hadoop, to: hadoop}
+    - {from: cassandra/conf, to: cassandra}
+    - {from: elasticsearch/config, to: elasticsearch}
+    - {from: neo4j/conf, to: neo4j}
+
+- name: Write service configuration
+  become: true
+  ansible.builtin.template:
+    src: "{{ item.src }}"
+    dest: "{{ aml_home }}/conf/{{ item.dest }}"
+    owner: "{{ aml_user }}"
+    group: "{{ aml_user }}"
+    mode: "{{ item.mode | default('0644') }}"
+  loop:
+    - {src: core-site.xml.j2, dest: hadoop/core-site.xml}
+    - {src: hdfs-site.xml.j2, dest: hadoop/hdfs-site.xml}
+    - {src: hive-site.xml.j2, dest: hive/hive-site.xml, mode: "0600"}
+    - {src: tez-site.xml.j2, dest: tez/tez-site.xml}
+    - {src: elasticsearch.yml.j2, dest: elasticsearch/elasticsearch.yml}
+    - {src: neo4j.conf.j2, dest: neo4j/neo4j.conf}
+    - {src: casc.yaml.j2, dest: jenkins/casc.yaml, mode: "0600"}
+    - {src: jenkins-plugins.txt.j2, dest: jenkins/plugins.txt}
+
+- name: Set Cassandra directories
+  become: true
+  ansible.builtin.blockinfile:
+    path: "{{ aml_home }}/conf/cassandra/cassandra.yaml"
+    marker: "# {mark} ANSIBLE MANAGED: directories"
+    block: |
+      data_file_directories:
+          - {{ aml_data }}/cassandra/data
+      commitlog_directory: {{ aml_data }}/cassandra/commitlog
+      saved_caches_directory: {{ aml_data }}/cassandra/saved_caches
+      hints_directory: {{ aml_data }}/cassandra/hints
+      cdc_raw_directory: {{ aml_data }}/cassandra/cdc_raw

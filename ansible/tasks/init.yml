@@ -1,0 +1,51 @@
+---
+- name: Format the HDFS namenode
+  become: true
+  become_user: "{{ aml_user }}"
+  ansible.builtin.command:
+    cmd: "{{ aml_home }}/hadoop/bin/hdfs namenode -format -nonInteractive -clusterId aml-local"
+    creates: "{{ aml_data }}/hdfs/name/current/VERSION"
+  environment:
+    JAVA_HOME: "{{ aml_java17 }}"
+    HADOOP_CONF_DIR: "{{ aml_home }}/conf/hadoop"
+    HADOOP_LOG_DIR: "{{ aml_data }}/log"
+
+- name: Create the Hive metastore schema
+  become: true
+  become_user: "{{ aml_user }}"
+  ansible.builtin.shell:
+    cmd: >-
+      {{ aml_home }}/hive/bin/schematool -dbType postgres -initSchema
+      && touch {{ aml_data }}/hive/.schema-initialised
+    creates: "{{ aml_data }}/hive/.schema-initialised"
+  environment:
+    JAVA_HOME: "{{ aml_java21 }}"
+    HADOOP_HOME: "{{ aml_home }}/hadoop"
+    HADOOP_CONF_DIR: "{{ aml_home }}/conf/hadoop"
+    HIVE_CONF_DIR: "{{ aml_home }}/conf/hive"
+
+- name: Set the initial Neo4j password
+  become: true
+  become_user: "{{ aml_user }}"
+  ansible.builtin.shell:
+    cmd: >-
+      {{ aml_home }}/neo4j/bin/neo4j-admin dbms set-initial-password "$NEO4J_INITIAL"
+      && touch {{ aml_data }}/neo4j/.password-set
+    creates: "{{ aml_data }}/neo4j/.password-set"
+  environment:
+    JAVA_HOME: "{{ aml_java21 }}"
+    NEO4J_CONF: "{{ aml_home }}/conf/neo4j"
+    NEO4J_INITIAL: "{{ aml_neo4j_password }}"
+  no_log: true
+
+- name: Install pinned Jenkins plugins
+  become: true
+  become_user: "{{ aml_user }}"
+  ansible.builtin.command:
+    cmd: >-
+      {{ aml_java21 }}/bin/java -jar {{ aml_cache }}/jenkins-plugin-manager.jar
+      --war {{ aml_cache }}/jenkins.war
+      --jenkins-update-center 'https://updates.jenkins.io/update-center.actual.json?version=2.580.3'
+      --plugin-file {{ aml_home }}/conf/jenkins/plugins.txt
+      --plugin-download-directory {{ aml_data }}/jenkins/plugins
+    creates: "{{ aml_data }}/jenkins/plugins/workflow-aggregator.jpi"

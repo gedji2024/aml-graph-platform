@@ -1,0 +1,53 @@
+---
+- name: Install OS packages
+  become: true
+  ansible.builtin.apt:
+    name: [openjdk-17-jdk-headless, openjdk-21-jdk-headless, postgresql, python3-venv, python3-psycopg2, acl, make, unzip, libcurl4t64]
+    state: present
+    update_cache: true
+    cache_valid_time: 86400
+
+- name: Create the service user
+  become: true
+  ansible.builtin.user:
+    name: "{{ aml_user }}"
+    system: true
+    shell: /bin/bash
+    home: "{{ aml_data }}"
+
+- name: Create directories
+  become: true
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ aml_user }}"
+    group: "{{ aml_user }}"
+    mode: "0755"
+  loop:
+    - "{{ aml_home }}"
+    - "{{ aml_cache }}"
+    - "{{ aml_home }}/conf"
+    - "{{ aml_data }}"
+    - "{{ aml_data }}/log"
+    - "{{ aml_data }}/tmp"
+    - "{{ aml_data }}/hdfs"
+    - "{{ aml_data }}/hive"
+    - "{{ aml_data }}/mongodb"
+    - "{{ aml_data }}/cassandra"
+    - "{{ aml_data }}/elasticsearch"
+    - "{{ aml_data }}/neo4j"
+    - "{{ aml_data }}/neo4j/import"
+    - "{{ aml_data }}/jenkins"
+
+- name: Create the secrets directory (outside the repository)
+  ansible.builtin.file:
+    path: "{{ aml_secrets }}"
+    state: directory
+    mode: "0700"
+
+- name: Generate local passwords once
+  ansible.builtin.set_fact:
+    aml_pg_password: "{{ lookup('ansible.builtin.password', aml_secrets ~ '/pg_password', length=24, chars=['ascii_letters', 'digits']) }}"
+    aml_neo4j_password: "{{ lookup('ansible.builtin.password', aml_secrets ~ '/neo4j_password', length=24, chars=['ascii_letters', 'digits']) }}"
+    aml_jenkins_password: "{{ lookup('ansible.builtin.password', aml_secrets ~ '/jenkins_password', length=24, chars=['ascii_letters', 'digits']) }}"
+  no_log: true

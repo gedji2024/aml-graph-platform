@@ -1,0 +1,55 @@
+---
+- name: Download archives and verify digests
+  become: true
+  ansible.builtin.get_url:
+    url: "{{ item.url }}"
+    dest: "{{ aml_cache }}/{{ item.url | basename }}"
+    checksum: "{{ item.checksum }}"
+    mode: "0644"
+    timeout: 120
+  loop: "{{ aml_archives }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Unpack archives
+  become: true
+  ansible.builtin.unarchive:
+    src: "{{ aml_cache }}/{{ item.url | basename }}"
+    dest: "{{ aml_home }}"
+    remote_src: true
+    exclude: "{{ item.exclude }}"
+    creates: "{{ aml_home }}/{{ item.dir }}"
+    owner: "{{ aml_user }}"
+    group: "{{ aml_user }}"
+  loop: "{{ aml_archives }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Point stable names at the pinned versions
+  become: true
+  ansible.builtin.file:
+    src: "{{ aml_home }}/{{ item.dir }}"
+    dest: "{{ aml_home }}/{{ item.name }}"
+    state: link
+  loop: "{{ aml_archives | rejectattr('dir', 'equalto', 'sbt') }}"
+  loop_control:
+    label: "{{ item.name }}"
+
+- name: Download single files and verify digests
+  become: true
+  ansible.builtin.get_url:
+    url: "{{ item.url }}"
+    dest: "{{ aml_cache }}/{{ item.dest }}"
+    checksum: "{{ item.checksum }}"
+    mode: "0644"
+  loop: "{{ aml_files }}"
+  loop_control:
+    label: "{{ item.dest }}"
+
+- name: Give Hive the PostgreSQL driver for its metastore
+  become: true
+  ansible.builtin.copy:
+    src: "{{ aml_cache }}/postgresql-jdbc.jar"
+    dest: "{{ aml_home }}/hive/lib/postgresql-jdbc.jar"
+    remote_src: true
+    mode: "0644"
