@@ -1,0 +1,64 @@
+{
+  "volume": {
+    "accounts": 515088,
+    "banks": 30528,
+    "transfers": 5078345
+  },
+  "fan_out_reconciliation": {
+    "sampled": 200,
+    "identical_in_spark_hive_cypher": 200,
+    "largest_fan_out_in_sample": 10922,
+    "all_sender_days": 1550720,
+    "all_sender_days_identical_spark_hive": 1550720
+  },
+  "transfer_counts": {
+    "spark": 5078345,
+    "hive": 5078345,
+    "neo4j": 5078345
+  },
+  "criteria": {
+    "C5": true,
+    "C6": true
+  },
+  "fan_out_top": [
+    10922,
+    6737,
+    1345,
+    1207,
+    1096
+  ],
+  "fan_in_top": [
+    539,
+    325,
+    80,
+    79,
+    77
+  ],
+  "cycles_from_alerts": {
+    "alerted_transfers_searched": 364,
+    "cycles": 1248,
+    "alerts_on_a_cycle": 22,
+    "by_length": {
+      "3": 94,
+      "4": 251,
+      "5": 391,
+      "6": 512
+    },
+    "cycles_with_every_transfer_labelled": 179,
+    "cycles_with_no_transfer_labelled": 0,
+    "limit_reached": false
+  },
+  "two_step_layering": {
+    "pairs": 10,
+    "limit_reached": false,
+    "most_intermediaries": 16
+  },
+  "seconds": {
+    "volume": 1.9,
+    "fan_out_sample": 25.7,
+    "fan_out_top": 5.4,
+    "fan_in_top": 4.4,
+    "cycles": 10.3,
+    "two_step_layering": 61.2
+  }
+}

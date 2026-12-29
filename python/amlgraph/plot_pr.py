@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 STYLE = {
     "rules": ("Five rules", "#8a6d00", ":"),
     "model_tabular": ("LightGBM, transfer fields only", "#5b6770", "--"),
-    "model_graph": ("LightGBM, plus history and graph", "#0b5c8a", "-"),
+    "model_graph": ("LightGBM, plus account and counterparty history", "#0b5c8a", "-"),
 }
 
 

@@ -1,0 +1,10 @@
+{
+  "rows_sent": 1725584,
+  "partitions": 494707,
+  "largest_partition_rows": 23081,
+  "load_seconds": 275.4,
+  "rows_per_second": 6266,
+  "partitions_read_back_and_equal": 505,
+  "read_ms_median_ordinary": 0.96,
+  "read_ms_p95_ordinary": 1.95
+}

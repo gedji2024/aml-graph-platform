@@ -1,0 +1,116 @@
+{'accounts': 515088, 'hubs': 265, 'transfers': 5078345}
+WARNING: Using incubator modules: jdk.incubator.vector
+Starting to import, the following output will be saved in the directory: /var/lib/aml/neo4j/logs/neo4j-admin-import-2026-12-29.14.46.41
+  Logging information: import.log
+  Detailed progress reporting (JSON formatted): progress.json.log
+  Import data errors / violations (JSON formatted): report.json.log
+NOTE this directory will be cleared on the completion of a successful import.
+Neo4j version: 2026.11.0
+Importing the contents of these files into /var/lib/aml/neo4j/data/databases/neo4j:
+Nodes:
+  [Account]:
+  /var/lib/aml/neo4j/import/accounts.csv
+  [Bank]:
+  /var/lib/aml/neo4j/import/banks.csv
+Relationships:
+  HELD_AT:
+  /var/lib/aml/neo4j/import/held_at.csv
+  TRANSFER:
+  /var/lib/aml/neo4j/import/transfers.csv
+Available resources:
+  Total machine memory: 7.646GiB
+  Free machine memory: 5.291GiB
+  Max heap memory : 1.917GiB
+  Max worker threads: 4
+  Configured max memory: 2.511GiB
+  High parallel IO: true
+Import starting
+  Page cache size: 1.992GiB
+  Number of worker threads: 4
+  Estimated number of nodes: 547.162
+  Estimated number of relationships: 5.479.721
+Dec 29, 2026 2:46:44 PM org.apache.lucene.internal.vectorization.PanamaVectorizationProvider <init>
+INFO: Java vector incubator API enabled; uses preferredBitSize=512; FMA enabled
+Importing nodes
+Prepare ID mapper
+Imported Stats[processed=545616, created=545616, updated=0, deleted=0] nodes in 2s 846ms
+  using configuration:Configuration[numberOfWorkers=4, temporaryPath=/var/lib/aml/neo4j/data/databases/neo4j/temp, applyBatchSize=64, sorterSizeSwitchFactor=0.35]
+Importing relationships
+Imported Stats[processed=5593433, created=5593433, updated=0, deleted=0] relationships in 12s 591ms
+Flushing stores
+Flush completed in 2s 725ms
+IMPORT DONE in 21s 3ms.
+neo4j is up on port 7687
+volume 1 rows 1.9 s
+fan_out_sample 200 rows 25.7 s
+fan_out_top 5 rows 5.4 s
+fan_in_top 5 rows 4.4 s
+cycles 1248 rows 10.3 s
+two_step_layering 10 rows 61.2 s
+{
+  "volume": {
+    "accounts": 515088,
+    "banks": 30528,
+    "transfers": 5078345
+  },
+  "fan_out_reconciliation": {
+    "sampled": 200,
+    "identical_in_spark_hive_cypher": 200,
+    "largest_fan_out_in_sample": 10922,
+    "all_sender_days": 1550720,
+    "all_sender_days_identical_spark_hive": 1550720
+  },
+  "transfer_counts": {
+    "spark": 5078345,
+    "hive": 5078345,
+    "neo4j": 5078345
+  },
+  "criteria": {
+    "C5": true,
+    "C6": true
+  },
+  "fan_out_top": [
+    10922,
+    6737,
+    1345,
+    1207,
+    1096
+  ],
+  "fan_in_top": [
+    539,
+    325,
+    80,
+    79,
+    77
+  ],
+  "cycles_from_alerts": {
+    "alerted_transfers_searched": 364,
+    "cycles": 1248,
+    "alerts_on_a_cycle": 22,
+    "by_length": {
+      "3": 94,
+      "4": 251,
+      "5": 391,
+      "6": 512
+    },
+    "cycles_with_every_transfer_labelled": 179,
+    "cycles_with_no_transfer_labelled": 0,
+    "limit_reached": false
+  },
+  "two_step_layering": {
+    "pairs": 10,
+    "limit_reached": false,
+    "most_intermediaries": 16
+  },
+  "seconds": {
+    "volume": 1.9,
+    "fan_out_sample": 25.7,
+    "fan_out_top": 5.4,
+    "fan_in_top": 4.4,
+    "cycles": 10.3,
+    "two_step_layering": 61.2
+  }
+}
+real	3m6.431s
+user	1m19.111s
+sys	0m8.633s

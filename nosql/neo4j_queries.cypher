@@ -24,14 +24,15 @@ RETURN b.id AS account, k.id AS bank, fan_in;
 
 // name: cycles
 // Loops of 3 to 6 transfers in time order, through quiet accounts only, starting from an alerted transfer.
+// allReduce carries the time of the last transfer along the path, so a path that goes back in time is
+// dropped while it grows. Checking the order at the end builds every path first and does not finish.
+CYPHER 25
 UNWIND $alerts AS id
 MATCH (a:Account)-[first:TRANSFER {tx_id: id}]->(b:Account)
 WHERE a <> b AND NOT b.hub
-MATCH p = (b)((x:Account WHERE NOT x.hub)-[t:TRANSFER WHERE t.epoch > first.epoch - $window
-      AND t.epoch < first.epoch + $window]->(y:Account)){2,5}(a)
-WHERE all(i IN range(0, size(t) - 2) WHERE t[i].epoch < t[i + 1].epoch)
-  AND t[0].epoch > first.epoch
-  AND t[-1].epoch - first.epoch <= $window
+MATCH (b)((x:Account WHERE NOT x.hub)-[t:TRANSFER]->(y:Account)){2,5}(a)
+WHERE allReduce(last = first.epoch, r IN t |
+        CASE WHEN r.epoch > last AND r.epoch - first.epoch <= $window THEN r.epoch END, last IS NOT NULL)
 RETURN id, size(t) + 1 AS length, [r IN t | r.tx_id] AS rest
 LIMIT 5000;
 

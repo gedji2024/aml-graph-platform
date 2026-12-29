@@ -46,6 +46,8 @@ accounts by their number of counterparties over the whole period, so later trans
 earlier value. That broke the rule "strictly earlier transactions only". A test that fails on the old
 code was added (`evidence/spark/leak-test-fails-on-old-code.log`), the feature was rewritten, and the
 whole chain was run again with the same split, grid, budget, seed and criteria. Nothing was tuned in
-response to test results. The correction changed the feature in 19 of
-5,078,345 rows, 11 of them on the test days. The test days were therefore scored twice. Both sets of results are kept:
-the invalid first run in `results/first_run/`, the valid one in `results/`.
+response to test results.
+
+The correction changed the feature in 19 of 5,078,345 rows, 11 of them on the test days, and no metric
+changed. The test days were scored twice. Both sets of results are kept: the invalid first run in
+`results/first_run/`, the valid one in `results/`.

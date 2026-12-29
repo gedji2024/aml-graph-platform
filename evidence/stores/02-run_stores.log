@@ -1,0 +1,74 @@
+psql:/home/user/workspace/aml-graph-platform/sql/schema.sql:2: NOTICE:  drop cascades to 7 other objects
+DETAIL:  drop cascades to type casework.case_status
+drop cascades to type casework.alert_source
+drop cascades to table casework.cases
+drop cascades to table casework.alerts
+drop cascades to table casework.case_events
+drop cascades to function casework.log_status_change()
+drop cascades to table casework.scored_transactions
+{'cases': 679, 'alerts': 854, 'case_events': 2, 'scored_transactions': 862792} {1: 27, 2: 241, 3: 411} {'duplicate_alert': '23505', 'alert_without_case': '23503', 'closing_without_disposition': '23514', 'reopening_closed_case': '23514'}
+psql:/home/user/workspace/aml-graph-platform/sql/explain.sql:5: NOTICE:  index "scored_src_time" does not exist, skipping
+mongodb is up on port 27017
+{
+  "documents": 679,
+  "embedded_alerts": 854,
+  "counterparties_shared_by_most_cases": [
+    {
+      "cases": 9
+    },
+    {
+      "cases": 6
+    },
+    {
+      "cases": 6
+    },
+    {
+      "cases": 6
+    },
+    {
+      "cases": 5
+    }
+  ],
+  "invalid_document_error_code": 121,
+  "counterparty_query": {
+    "docs_examined": 1,
+    "docs_returned": 1,
+    "uses_index": true
+  }
+}
+elasticsearch is up on port 9200
+{
+  "alerts_indexed": 854,
+  "text_search": {
+    "query": "looping funds, model alerts only",
+    "hits": 48,
+    "equals_postgres_count": true
+  },
+  "facets": {
+    "formats": {
+      "ACH": 48
+    },
+    "currencies": {
+      "Saudi Riyal": 32,
+      "Euro": 9,
+      "US Dollar": 6,
+      "Canadian Dollar": 1
+    }
+  },
+  "example": "ACH transfer of 14368.04 Euro: funds returning to an earlier sender in a loop."
+}
+cassandra is up on port 9042
+{
+  "rows_sent": 1725584,
+  "partitions": 494707,
+  "largest_partition_rows": 23081,
+  "load_seconds": 275.4,
+  "rows_per_second": 6266,
+  "partitions_read_back_and_equal": 505,
+  "read_ms_median_ordinary": 0.96,
+  "read_ms_p95_ordinary": 1.95
+}
+
+real	5m32.073s
+user	4m27.884s
+sys	0m5.218s
