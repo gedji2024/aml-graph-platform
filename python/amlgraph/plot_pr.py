@@ -21,7 +21,7 @@ STYLE = {
 def main() -> None:
     d = pd.read_parquet(DATA / "scored_test.parquet")
     metrics = json.loads((RESULTS / "test_metrics.json").read_text())["systems"]
-    fig, ax = plt.subplots(figsize=(8, 4.8), dpi=150)
+    fig, ax = plt.subplots(figsize=(8, 5.6), dpi=150)
     for name, (label, colour, line) in STYLE.items():
         precision, recall, _ = precision_recall_curve(d["is_laundering"], d[f"score_{name}"])
         shown = f"{label} (PR-AUC {metrics[name]['pr_auc']:.3f})"
@@ -31,7 +31,7 @@ def main() -> None:
     ax.set(xlim=(0, 1), ylim=(0, 1.02), xlabel="Recall", ylabel="Precision")
     ax.set_title("Test days, synthetic data. Dots: frozen alert thresholds", loc="left", fontsize=11)
     ax.spines[["top", "right"]].set_visible(False)
-    ax.legend(frameon=False, loc="upper right", fontsize=9)
+    ax.legend(frameon=False, loc="upper left", bbox_to_anchor=(0, -0.13), fontsize=9)
     fig.tight_layout()
     fig.savefig(RESULTS / "pr_curve.png")
 

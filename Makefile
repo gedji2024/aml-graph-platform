@@ -1,5 +1,6 @@
 .PHONY: deploy data venv test spark hive fit evaluate stores graph sas jenkins all
 SBT = /opt/aml/sbt/bin/sbt -batch -java-home /usr/lib/jvm/java-17-openjdk-amd64
+PYTHON312 ?= python3.12
 PY = PYTHONPATH=python .venv/bin/python
 
 deploy:            ## install and start the services
@@ -7,7 +8,7 @@ deploy:            ## install and start the services
 data:              ## download the public synthetic data and check its digest
 	scripts/get_data.sh
 venv:
-	python3.12 -m venv .venv && .venv/bin/pip install -r python/requirements.txt
+	$(PYTHON312) -m venv .venv && .venv/bin/pip install -r python/requirements.txt
 test:
 	cd python && ../.venv/bin/ruff check . && ../.venv/bin/ruff format --check . && ../.venv/bin/pytest -q
 	cd spark && $(SBT) scalafmtCheckAll test

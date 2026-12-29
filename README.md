@@ -90,13 +90,14 @@ AMLworld CSV -> HDFS -> Spark (Scala) -> Parquet -> Hive tables and reports
 
 ## Run it
 
-Needs Ubuntu 24.04 or later, 8 GB of memory, 25 GB of disk, Python 3.12 and sudo. Services listen on localhost only.
+Needs Ubuntu 24.04 or later, 8 GB of memory, 25 GB of disk, Python 3.12 and sudo.
+If `python3.12` is not on your PATH, run `make venv PYTHON312=/path/to/python3.12`. Services listen on localhost only.
 
 ```bash
 make venv deploy data      # Ansible needs ansible-core on the PATH
 make spark hive fit evaluate stores graph sas
 make jenkins               # builds the committed code
-make test                  # light tests, no services needed
+make test                  # unit tests: no running services, but sbt from `make deploy`
 ```
 
 Developed on Ubuntu 26.04 with 4 cores and 7.8 GB of memory. Docker was not available, so services run as native
