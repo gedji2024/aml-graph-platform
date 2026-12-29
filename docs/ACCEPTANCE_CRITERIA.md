@@ -1,0 +1,31 @@
+# Acceptance criteria
+
+Committed before any model was trained and before the test days were scored.
+What was known at that point: row and label counts per day, and nothing else about the test days.
+
+## Protocol
+
+- Split by calendar day: train 1-6 Sept 2022, validation 7-8 Sept, test 9-10 Sept.
+- Days from 11 Sept on are excluded from all metrics. The simulator stops generating normal
+  traffic there: 1,108 rows remain, 655 of them labelled as laundering. Any model looks good on them.
+- Every feature uses only transactions with a timestamp strictly earlier than the scored one.
+- Currency medians come from training days only.
+- Model settings, rule cut-offs and alert thresholds are chosen on validation only.
+- Alert budget: 200 alerts per day. This is an assumption about analyst capacity, not a measured one.
+- PR-AUC is average precision. Intervals are 95% percentile intervals from 1,000 bootstrap
+  resamples of sender accounts (transactions of one account are not independent).
+- The test days are scored once, after the settings are frozen in `results/frozen.json`.
+
+## Criteria
+
+| ID | Criterion | Pass if |
+|----|-----------|---------|
+| C1 | Model beats rules on test PR-AUC | lower bound of the paired 95% interval of the difference > 0 |
+| C2 | Graph features add value over the same model without them | lower bound of the paired 95% interval of the difference > 0 |
+| C3 | The threshold transfers | alerts per day on test within +/-25% of 200 |
+| C4 | Alert quality at the frozen threshold | model precision on test at least twice the rules' precision |
+| C5 | No row lost between layers | accepted + rejected rows equal the source file; Spark, Hive and Neo4j counts are equal |
+| C6 | Same feature from two engines | fan-out from Spark, HiveQL and Cypher identical on the sampled accounts |
+| C7 | Deployment is idempotent | second Ansible run reports changed=0, failed=0 |
+
+A failed criterion stays in the results as failed.

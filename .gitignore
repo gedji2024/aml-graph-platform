@@ -1,0 +1,17 @@
+data/
+*.parquet
+*.csv
+!results/*.csv
+target/
+project/project/
+.bsp/
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.log
+!evidence/**/*.log
+.env
+*.egg-info/
+.metals/
+.bloop/
